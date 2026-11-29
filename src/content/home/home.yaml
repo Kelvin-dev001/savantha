@@ -30,24 +30,22 @@ hero:
       - title: A written proposal
         detail: Scope, fees and risks, set out plainly.
 
-# Credentials band, directly under the hero (outside the 01–07 sequence). Text only: no SIB
-# or Mansa-X logos without SIB's written approval (agreement, clause 13.5). Keep the full
-# phrase "appointed Independent Financial Advisor for Standard Investment Bank" (CLAUDE.md).
+# Credentials band, directly under the hero (outside the 01–07 sequence) and under the hero of
+# the three Grow service pages. Text only: no SIB or Mansa-X logos without SIB's written
+# approval (agreement, clause 13.5). Always "appointed", never "partner" (CLAUDE.md, lint:copy).
 credentials:
   label: On the record
   items:
     - term: Appointment
       value: Appointed Independent Financial Advisor for Standard Investment Bank
-      detail: Introducing clients to the Mansa-X Special Fund, and paid a commission to do so.
-      href: /services/mansa-x-special-fund
     - term: Qualification
-      value: CISI Level 2
-      detail: Chartered Institute for Securities and Investment.
-      href: /about#record
-    - term: Company registration
+      value: CISI Level 2, Chartered Institute for Securities and Investment
+    - term: Registered in Kenya
       from: registration
-      detail: A private limited company, incorporated in Kenya.
-      href: /about#record
+      note: Incorporated 9 June 2026
+    - term: The fund we introduce
+      value: Mansa-X Special Fund, licensed and regulated by the Capital Markets Authority
+      link: { label: What this means, href: /services/mansa-x-special-fund }
 
 # 01 — Who we help. The heading is one sentence; each audience phrase carries a footnote
 # number, and the footnotes below expand on it.
@@ -133,6 +131,16 @@ process:
         Lives and businesses change, so plans should too. We meet at agreed intervals, check
         progress against the plan and adjust it when your circumstances move.
       outcome: Scheduled reviews, and a plan that stays current.
+
+# Photographic band between 03 and 04: a tonal break after the pinned section. Full-bleed,
+# duotone ink → gold. Placeholder until the commissioned shoot (docs/BRAND-ASSETS.md §4); then
+# add `image: { wide, tall }` and set `place` to where it was taken.
+# DRAFT statement for review (14 words at most). Alternatives in docs/OPEN_QUESTIONS.md.
+photo:
+  statement: Wealth is built slowly, in the open, by people who read the terms.
+  place: '[[PLACE, e.g. MOMBASA OLD TOWN]]'
+  alt: '[[ALT TEXT, e.g. A carved Swahili door in Mombasa Old Town, its frame worn smooth]]'
+  placeholderCaption: Carved Swahili door, duotone
 
 # 04 — Why Savantho. The four values as ledger rows, one line of proof each.
 values:

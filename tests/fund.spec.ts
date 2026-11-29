@@ -74,7 +74,8 @@ test('fund page: FAQPage about the fund, not in the offer catalogue', () => {
 
 // docs/prompts/PHASE-9-2.md §2: any page whose own content names Mansa-X carries a risk
 // warning, except the pages that mention it only in passing. The site-wide disclaimer
-// (footer and the in-page .dnote) is not "own content".
+// (footer and the in-page .dnote) is not "own content", and neither is the credentials band
+// (a credit line that names the fund and links to its page; Phase 9.3).
 // /services: the hub's annex row names the fund only as a link to its page.
 const PASSING = new Set(['/', '/about', '/disclaimer', '/faq', '/services']);
 // eslint-disable-next-line no-empty-pattern -- Playwright needs the fixtures argument
@@ -86,7 +87,8 @@ test('every page that discusses Mansa-X carries a risk warning', ({}, info) => {
     const html = readFileSync(file, 'utf8');
     const main = (html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? '')
       .replace(/<aside[^>]*class="[^"]*\bdnote\b[\s\S]*?<\/aside>/g, '')
-      .replace(/<aside[^>]*class="[^"]*\brisk-warning\b[\s\S]*?<\/aside>/g, '');
+      .replace(/<aside[^>]*class="[^"]*\brisk-warning\b[\s\S]*?<\/aside>/g, '')
+      .replace(/<section[^>]*class="[^"]*\bcred\b[\s\S]*?<\/section>/g, '');
     if (!/Mansa-X/.test(main)) continue;
     expect(html, `${route} names Mansa-X without a risk warning`).toMatch(
       /class="[^"]*risk-warning/,
@@ -94,26 +96,75 @@ test('every page that discusses Mansa-X carries a risk warning', ({}, info) => {
   }
 });
 
-test('homepage credentials band: three facts, text only, linked', async ({ page }) => {
+// Phase 9.3 (docs/prompts/PHASE-9-2-CREDENTIALS-AND-IMAGERY.md §A).
+test('credentials band: four facts as a <dl>, text only, under the hero', async ({ page }) => {
   await page.goto('/');
-  const band = page.locator('.cred');
-  await expect(band.locator('.cred__item')).toHaveCount(3);
+  const band = page.locator('section.cred');
+  await expect(band).toHaveAttribute('aria-labelledby', 'cred-title');
+  await expect(band.locator('dl > div')).toHaveCount(4);
+  await expect(band.locator('dl > div > dt')).toHaveCount(4);
   await expect(band).toContainText(
     'Appointed Independent Financial Advisor for Standard Investment Bank',
   );
-  await expect(band).toContainText('CISI Level 2');
+  await expect(band).toContainText(
+    'CISI Level 2, Chartered Institute for Securities and Investment',
+  );
   await expect(band).toContainText('PVT-QQ1ORKDE');
-  await expect(band.locator('img')).toHaveCount(0);
+  await expect(band).toContainText('Incorporated 9 June 2026');
+  await expect(band).toContainText('Mansa-X Special Fund');
+  await expect(band).not.toContainText(/partner|agent of|part of/i);
+  await expect(band.locator('img, svg[role="img"]')).toHaveCount(0);
   await expect(band.locator(`a[href="${FUND}"]`)).toHaveCount(1);
-  await expect(band.locator('a[href="/about#record"]')).toHaveCount(2);
-  // It sits directly under the hero, before section 01.
-  const next = await page
+  // No reveal: it sits in the first screen and must not pull the motion chunk into load.
+  await expect(band.locator('[data-reveal]')).toHaveCount(0);
+  // Directly under the hero, before section 01.
+  const first = await page
     .locator('main > section')
     .evaluateAll((els) => els.slice(0, 2).map((e) => e.className));
-  expect(next[1]).toContain('cred');
+  expect(first[1]).toContain('cred');
+});
 
+test('credentials band: on the three Grow service pages only, never on About', async ({ page }) => {
+  for (const slug of ['wealth-planning', 'shariah-compliant-finance', 'real-estate']) {
+    await page.goto(`/services/${slug}`);
+    await expect(page.locator('section.cred'), slug).toHaveCount(1);
+    // Directly after the service hero.
+    const after = await page.locator('section.svh + section').getAttribute('class');
+    expect(after, slug).toContain('cred');
+  }
+  for (const route of ['/services/trade-finance', '/services/financial-literacy', '/about']) {
+    await page.goto(route);
+    await expect(page.locator('section.cred'), route).toHaveCount(0);
+  }
   await page.goto('/about#record');
   await expect(page.locator('section#record')).toHaveCount(1);
+});
+
+test('photographic band: between 03 and 04, full-bleed, sized, placeholder', async ({ page }) => {
+  await page.goto('/');
+  const band = page.locator('section.photo');
+  await expect(band).toHaveCount(1);
+  const order = await page
+    .locator('main > section')
+    .evaluateAll((els) => els.map((e) => e.className.split(' ')[0]));
+  const i = order.indexOf('photo');
+  expect(order[i - 1], 'after 03 How we work').toBe('hww');
+  expect(order[i + 1], 'before 04 Values').toBe('vals');
+
+  const statement = (await page.locator('#photo-statement').innerText()).trim();
+  expect(statement.split(/\s+/).length).toBeLessThanOrEqual(14);
+
+  // Full-bleed: as wide as the viewport.
+  const vw = page.viewportSize()!.width;
+  expect(Math.round((await band.boundingBox())!.width)).toBe(vw);
+
+  // The visible placeholder has explicit width/height in the right ratio for the viewport.
+  const ph = band.locator('svg[data-placeholder="true"]:visible');
+  await expect(ph).toHaveCount(1);
+  const w = Number(await ph.getAttribute('width'));
+  const h = Number(await ph.getAttribute('height'));
+  expect(w / h).toBeCloseTo(vw >= 768 ? 16 / 9 : 4 / 5, 2);
+  await expect(band.locator('img')).toHaveCount(0); // nothing from public/pictures
 });
 
 test('Shariah page: the fund clause, without claiming an introduction SIB has not confirmed', async ({

@@ -23,3 +23,7 @@ Thumbs.db
 *.log
 .claude/settings.local.json
 reports/
+
+# Brand reference files from the client (raster, baked backgrounds; see docs/BRAND-ASSETS.md).
+# Kept for the designer, never shipped.
+docs/brand-reference/

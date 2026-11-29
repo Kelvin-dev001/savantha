@@ -5,7 +5,7 @@ the end of every phase. Add new questions here, and delete them once answered (r
 in the status log or the relevant content file). Placeholders the client must supply are listed in
 detail in `PLACEHOLDERS.md`.
 
-Last updated: 2026-11-29 (after Phase 9.2)
+Last updated: 2026-11-29 (after Phase 9.3)
 
 Decided 2026-11-29: the client's approval to name Mansa-X is enough (SIB's written approval is
 sought in parallel); Phases 9.1 and 9.2 merged to production; the 9.2 brief was approved. Answered
@@ -20,57 +20,68 @@ Malindi) are filled.
    73 at raw 4× CPU on this laptop; 98 at 2× after Phase 9.2.)
 2. **`/styleguide` in production:** keep it (noindex, unlisted) or remove it before launch?
 3. **HSTS preload:** turn on once the domain is final on Cloudflare.
+4. **Merge Phase 9.3** (credentials band as a `<dl>`, photographic band) to `main`: committed on
+   `feat/phase-9-3`, waiting for your review.
+5. **Three dark areas on the homepage** (hero, photographic band, closing CTA): keep, lighten the
+   CTA band to paper, or move the photographic band above 03? See the Phase 9.3 report; with the
+   placeholder the band reads as flat ink, so judge again once the photograph exists.
+6. **Photographic band statement** (14 words max, `home.yaml` → `photo.statement`). Draft:
+   "Wealth is built slowly, in the open, by people who read the terms." Alternatives: "What
+   lasts is decided slowly, on paper, before any money moves." / "Every plan we write is meant
+   to outlast the people who signed it."
 
 ## Accounts and keys
 
-4. **GA4:** measurement ID (`PUBLIC_GA4_ID`), retention period (`[[14 months]]` in
+7. **GA4:** measurement ID (`PUBLIC_GA4_ID`), retention period (`[[14 months]]` in
    `privacy.md`), register the six goals.
-5. **Resend:** API key and a verified sender on savantho.net. Until then the form returns 503 and
+8. **Resend:** API key and a verified sender on savantho.net. Until then the form returns 503 and
    offers WhatsApp.
 
 ## For SIB (via the client)
 
-6. **S1, scope of the appointment:** does it cover Mansa-X Shariah, or only the Mansa-X Special
+9. **S1, scope of the appointment:** does it cover Mansa-X Shariah, or only the Mansa-X Special
    Fund? Until confirmed, the Shariah page says Savantho does not introduce it
    (`shariah-compliant-finance.md` → `fund.introduced: false`).
-7. **S2, minimum investment:** KES 250,000 or KES 100,000? SIB's pages disagree; the fund page
+10. **S2, minimum investment:** KES 250,000 or KES 100,000? SIB's pages disagree; the fund page
    shows `[[MINIMUM INVESTMENT]]`.
-8. **S3, USD performance charge:** 10% or 15%? SIB's pages disagree. Not shown on the site
+11. **S3, USD performance charge:** 10% or 15%? SIB's pages disagree. Not shown on the site
    either way; needed for the written note to clients.
-9. **S4, fund manager entity:** "Standard Investments Trust Funds" (disclaimer, About) is not on
+12. **S4, fund manager entity:** "Standard Investments Trust Funds" (disclaimer, About) is not on
    SIB's public pages. Confirm the name to use.
-10. **S5, Shariah Advisory Board:** the current members (`[[SHARIAH BOARD MEMBERS]]`).
-11. **S6, compliance review:** SIB to review `/services/mansa-x-special-fund`, the risk warning
+13. **S5, Shariah Advisory Board:** the current members (`[[SHARIAH BOARD MEMBERS]]`).
+14. **S6, compliance review:** SIB to review `/services/mansa-x-special-fund`, the risk warning
     and the Shariah clause (live), and to give written approval for naming Mansa-X.
-12. **Marks:** SIB's written approval before any SIB or Mansa-X logo, wordmark or other brand
+15. **Marks:** SIB's written approval before any SIB or Mansa-X logo, wordmark or other brand
     asset is used (clause 13.5). The site is text-only until then.
 
 ## From the client (Savantho)
 
-13. **Registered office:** the physical street address (`[[REGISTERED OFFICE]]`). Until it is
+16. **Registered office:** the physical street address (`[[REGISTERED OFFICE]]`). Until it is
     known, the site shows only the P.O. box, labelled "Postal address".
-14. **CISI certificate holder:** the name the certificate is held in
+17. **CISI certificate holder:** the name the certificate is held in
     (`[[CISI CERTIFICATE HOLDER]]`, About → On the record).
-15. **Financial literacy FAQ:** "we receive nothing from any provider for what we teach" and "we
+18. **Financial literacy FAQ:** "we receive nothing from any provider for what we teach" and "we
     do not recommend specific financial products" are still on that page. Confirm Mansa-X is
     never introduced through training; otherwise the answer needs rewording.
-16. **Mansa-X page copy:** confirm Savantho can stand behind "Who this is not for", the four
+19. **Mansa-X page copy:** confirm Savantho can stand behind "Who this is not for", the four
     steps (including the written note and the review after the lock-in), and "Most people who
     talk to us about Mansa-X end up with a plan first".
-17. **Search details:** social profile URLs (`sameAs`) and opening hours.
-18. **Services:** confirm timelines, proposal turnaround, fees wording, formats (Kiswahili),
+20. **Search details:** social profile URLs (`sameAs`) and opening hours.
+21. **Services:** confirm timelines, proposal turnaround, fees wording, formats (Kiswahili),
     scope lines, and the Shariah reviewer arrangement (Savantho's own reviewer, distinct from the
     fund's board).
-19. **Homepage:** confirm the process outcomes and value proofs.
-20. **Insights:** a reviewer and fact check for each of the three guides, reserve targets, cover
+22. **Homepage:** confirm the process outcomes and value proofs.
+23. **Insights:** a reviewer and fact check for each of the three guides, reserve targets, cover
     photographs, and whether to keep the Business finance subject.
-21. **Assets:** founder name, photo and bio, logo vectors, and the rest of `PLACEHOLDERS.md`.
+24. **Assets:** founder name, photo and bio, logo vectors, and the rest of `PLACEHOLDERS.md`.
+    The supplied logo, favicons and door photo are kept in `docs/brand-reference/` (git-ignored,
+    never shipped); `docs/BRAND-ASSETS.md` lists the vector files and the photo shoot to ask for.
 
 ## For the advocate
 
-22. **Sign-off on the compliance copy now live:** the About fee section and "Regulatory
+25. **Sign-off on the compliance copy now live:** the About fee section and "Regulatory
     position" row (9.1), `disclaimer.md` and `disclaimer-details.md` (9.1), the Mansa-X page,
     `risk-warning.md` (full and compact) and the Shariah fund clause (9.2).
-23. Consent checkbox vs notice line on the enquiry form, retention periods, providers, ODPC
+26. Consent checkbox vs notice line on the enquiry form, retention periods, providers, ODPC
     registration, and sign-off on `/privacy`, `/terms` and `/disclaimer` (still drafts under
     `[[ADVOCATE NAME]]`).

@@ -2,7 +2,7 @@
 
 Every placeholder on the site is listed here. Text placeholders use `[[SQUARE BRACKETS]]`; elements carry `data-placeholder="true"` and show a dashed outline while `PUBLIC_SHOW_PLACEHOLDERS=true`.
 
-Last updated: 2026-11-29 (Phase 9.2: Mansa-X page, credentials band, risk warnings)
+Last updated: 2026-11-29 (Phase 9.3: credentials band as a <dl>, photographic band slot)
 
 ## Identity and registration
 
@@ -38,6 +38,7 @@ Last updated: 2026-11-29 (Phase 9.2: Mansa-X page, credentials band, risk warnin
 | Nairobi skyline at dusk | 16:9 | Section break | Photograph, ≥ 2560 px wide |
 | Hands on a ledger | 4:3 and 2:1 | Cover of the budgeting guide (`cover` in its frontmatter): homepage teaser and /insights spread at 4:3, article head at 2:1 | Photograph, ≥ 1600 px wide, composed so both crops work |
 | Guide covers | 4:3 and 2:1 | Shariah guide: Mombasa Old Town door. Letters of credit: Port of Mombasa at dawn. Each guide sets its caption and alt text in `cover` | One photograph per guide, same grade; both crops must work. Swap `PlaceholderImage` for `astro:assets` in `InsightFeature.astro`, `HomeInsights.astro` and `insights/[slug].astro` |
+| Homepage photographic band (Phase 9.3) | 16:9 from 768 px, 4:5 below | Full-bleed band between 03 How we work and 04 Values (`HomePhoto.astro`). Copy in `home.yaml` → `photo`: `[[PLACE, e.g. MOMBASA OLD TOWN]]` and `[[ALT TEXT, …]]` to fill; the statement is a draft | One photograph from the shoot in `docs/BRAND-ASSETS.md` §4 (carved door, tight, or hands over documents), ≥ 2400 px long edge, delivered **ungraded** (the duotone is applied in CSS). Export a 16:9 and a 4:5 crop under `public/photography/` and set `photo.image: { wide, tall }` |
 
 No stock handshakes, laptops or men in suits.
 

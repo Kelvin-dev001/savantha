@@ -53,21 +53,28 @@ const home = defineCollection({
         steps: z.array(z.object({ title: z.string(), detail: z.string() })).length(3),
       }),
     }),
-    /** Credentials band under the hero: text only, no logos (SIB agreement, clause 13.5). */
+    /**
+     * Credentials band under the hero, on the homepage and the Grow service pages. Text only,
+     * no logos (SIB agreement, clause 13.5); "appointed", never "partner" (lint:copy).
+     */
     credentials: z.object({
       label,
       items: z
         .array(
-          z.object({
-            term: label,
-            /** Literal value, or read from site.ts. */
-            value: z.string().optional(),
-            from: z.enum(['registration']).optional(),
-            detail: z.string(),
-            href: z.string(),
-          }),
+          z
+            .object({
+              term: label,
+              /** Literal value, or read from site.ts. */
+              value: z.string().optional(),
+              from: z.enum(['registration']).optional(),
+              note: z.string().optional(),
+              link: link.optional(),
+            })
+            .refine((i) => Boolean(i.value) !== Boolean(i.from), {
+              message: 'Give each credential either a value or a `from`, not both.',
+            }),
         )
-        .length(3),
+        .length(4),
     }),
     audiences: z.object({
       label,
@@ -104,6 +111,32 @@ const home = defineCollection({
       steps: z
         .array(z.object({ title: z.string(), body: z.string(), outcome: z.string() }))
         .length(4),
+    }),
+    /**
+     * Photographic band between 03 and 04: full-bleed, duotone ink → gold. `image` stays empty
+     * until the commissioned shoot (docs/BRAND-ASSETS.md §4); a placeholder renders until then.
+     */
+    photo: z.object({
+      /** One statement over the image, 14 words at most. */
+      statement: z.string().refine(
+        (s) => wordCount(s) <= 14,
+        (s) => ({
+          message: `The photo statement is ${wordCount(s)} words; 14 at most.`,
+        }),
+      ),
+      /** The place the photograph was taken, named in the corner. */
+      place: z.string(),
+      alt: z.string(),
+      /** Art-direction note shown on the placeholder. */
+      placeholderCaption: z.string(),
+      image: z
+        .object({
+          /** Under /public, e.g. /photography/door-16x9.jpg (desktop, 16:9). */
+          wide: z.string(),
+          /** 4:5 crop for screens under 768 px. */
+          tall: z.string(),
+        })
+        .optional(),
     }),
     values: z.object({
       label,
