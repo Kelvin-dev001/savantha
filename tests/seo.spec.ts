@@ -137,7 +137,8 @@ test('JSON-LD: one site graph everywhere, plus the right nodes per page type', (
     expect(org.foundingDate).toBe('2026-06-09');
     expect(org).not.toHaveProperty('openingHoursSpecification');
 
-    if (/^\/services\/[a-z-]+\/$/.test(route)) {
+    // The Mansa-X page is a product (FAQPage about an InvestmentFund): tests/fund.spec.ts.
+    if (/^\/services\/[a-z-]+\/$/.test(route) && !route.includes('mansa-x')) {
       expect(t, route).toEqual(expect.arrayContaining(['Service', 'BreadcrumbList']));
       const crumbs = nodes.find((n) => n['@type'] === 'BreadcrumbList')!;
       const items = crumbs.itemListElement as { name: string; item: string }[];

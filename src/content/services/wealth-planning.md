@@ -52,6 +52,7 @@ deliverables:
       Wills, nominations, beneficiaries and ownership, to take forward with your advocate.
   - title: A review schedule
     detail: Agreed dates to check progress against the plan and adjust it.
+riskWarning: compact
 boundaries:
   - We do not hold, manage or invest your money.
   - >-

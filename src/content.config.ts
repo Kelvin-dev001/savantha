@@ -12,6 +12,10 @@ const legal = defineCollection({
     summary: z.string().optional(),
     updated: z.coerce.date().optional(),
     reviewedBy: z.string().optional(),
+    /** risk-warning.md only: the eyebrow, and the short form used by <RiskWarning compact>. */
+    label: z.string().optional(),
+    compact: z.string().optional(),
+    compactLink: z.object({ label: z.string(), href: z.string() }).optional(),
   }),
 });
 
@@ -48,6 +52,22 @@ const home = defineCollection({
         label,
         steps: z.array(z.object({ title: z.string(), detail: z.string() })).length(3),
       }),
+    }),
+    /** Credentials band under the hero: text only, no logos (SIB agreement, clause 13.5). */
+    credentials: z.object({
+      label,
+      items: z
+        .array(
+          z.object({
+            term: label,
+            /** Literal value, or read from site.ts. */
+            value: z.string().optional(),
+            from: z.enum(['registration']).optional(),
+            detail: z.string(),
+            href: z.string(),
+          }),
+        )
+        .length(3),
     }),
     audiences: z.object({
       label,
@@ -254,6 +274,28 @@ const services = defineCollection({
         reviewer: z.string(),
       })
       .optional(),
+    /**
+     * Optional clause naming the fund a client could use (Shariah page: Mansa-X Shariah).
+     * `introduced` says whether Savantho's SIB appointment covers it; until SIB confirms,
+     * it stays false and the page renders `notIntroduced` instead of `introducedText`.
+     */
+    fund: z
+      .object({
+        label,
+        heading: z.string(),
+        paragraphs: z.array(z.string()).min(1),
+        introduced: z.boolean(),
+        introducedText: z.string(),
+        notIntroduced: z.string(),
+        boardLabel: label,
+        board: z.string(),
+        boardNote: z.string(),
+        sources: z.array(link).min(1),
+        sourceNote: z.string(),
+      })
+      .optional(),
+    /** Product risk warning on pages that discuss Mansa-X (see docs/prompts/PHASE-9-2.md §2). */
+    riskWarning: z.enum(['full', 'compact']).optional(),
     faqs: z
       .array(z.object({ q: z.string(), a: faqAnswer }))
       .min(5)
@@ -383,7 +425,7 @@ const about = defineCollection({
       heading: z.string(),
       lead: z.string(),
       items: z
-        .array(z.object({ title: z.string(), detail: z.string() }))
+        .array(z.object({ title: z.string(), detail: z.string(), link: link.optional() }))
         .min(3)
         .max(7),
       total: z.object({ label, text: z.string() }),
@@ -620,8 +662,114 @@ const pages = defineCollection({
   }),
 });
 
+/**
+ * Products Savantho is appointed to introduce (today only the Mansa-X Special Fund). Not
+ * consultancy services: they are linked from their pillar but stay out of the six-service
+ * catalogue. Every published fund fact names its source and the date it was read, so the
+ * page cannot carry an unsourced figure (docs/prompts/PHASE-9-2.md §3).
+ */
+const sourceKey = z.string().regex(/^[a-z]+$/);
+const products = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/products' }),
+  schema: z
+    .object({
+      slug: z.string().regex(/^[a-z0-9-]+$/),
+      pillar: pillarKey,
+      name: z.string(),
+      /** Label of the product's line in the mega-menu, mobile sheet and services hub. */
+      navLabel: label,
+      navSummary: z.string().max(160),
+      ...seo,
+      whatsappMessage: z.string().startsWith('Hello Savantho'),
+      hero: z.object({
+        eyebrow: label,
+        headline,
+        lead: z.string(),
+        cta: z.string(),
+        particularsLabel: label,
+        particulars: z
+          .array(z.object({ term: label, value: z.string() }))
+          .min(3)
+          .max(6),
+      }),
+      what: z.object({ label, heading: z.string(), paragraphs: z.array(z.string()).min(1) }),
+      role: z.object({
+        label,
+        heading: z.string(),
+        lead: z.string(),
+        items: z
+          .array(z.object({ title: z.string(), detail: z.string() }))
+          .min(3)
+          .max(5),
+      }),
+      notFor: z.object({
+        label,
+        heading: z.string(),
+        lead: z.string(),
+        prefix: label,
+        items: z.array(z.string()).min(5).max(8),
+        close: z.string(),
+      }),
+      suits: z.object({
+        label,
+        heading: z.string(),
+        lead: z.string(),
+        items: z.array(z.string()).min(3).max(5),
+      }),
+      terms: z.object({
+        label,
+        heading: z.string(),
+        lead: z.string(),
+        sourceLabel: label,
+        rows: z
+          .array(
+            z.object({
+              term: label,
+              value: z.string(),
+              note: z.string().optional(),
+              sources: z.array(sourceKey).min(1),
+              asOf: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+            }),
+          )
+          .min(4),
+        sources: z.record(sourceKey, link),
+        sourceNote: z.string(),
+      }),
+      start: z.object({
+        label,
+        heading: z.string(),
+        intro: z.string(),
+        steps: z.array(z.object({ step: z.string(), detail: z.string() })).length(4),
+      }),
+      faq: z.object({
+        label,
+        heading: z.string(),
+        link,
+        items: z
+          .array(z.object({ q: z.string(), a: faqAnswer }))
+          .min(5)
+          .max(6),
+      }),
+      related: z.array(serviceSlug).min(1).max(3),
+      relatedLabel: label,
+      relatedHeading: z.string(),
+      disclaimerLabel: label,
+    })
+    .superRefine((p, ctx) => {
+      for (const [i, row] of p.terms.rows.entries())
+        for (const key of row.sources)
+          if (!p.terms.sources[key])
+            ctx.addIssue({
+              code: 'custom',
+              path: ['terms', 'rows', i, 'sources'],
+              message: `Unknown source "${key}": add it to terms.sources.`,
+            });
+    }),
+});
+
 export const collections = {
   legal,
+  products,
   home,
   stories,
   insights,

@@ -1,0 +1,246 @@
+# /services/mansa-x-special-fund. Compliance-sensitive: the advocate and SIB compliance review
+# this file (docs/prompts/PHASE-9-2.md). Rules that apply here, from CLAUDE.md:
+# - No performance, return, AUM or market-share figures. No "largest". No SIB marketing claims.
+# - No SIB or Mansa-X logos or marks (clause 13.5). No commission rate (clause 8).
+# - Fund facts only as SIB publishes them, each with its source and the date it was read.
+# - Never present Mansa-X as a beginner’s or savings product.
+
+slug: mansa-x-special-fund
+pillar: grow
+name: Mansa-X Special Fund
+navLabel: The fund we introduce
+navSummary: >-
+  Standard Investment Bank’s Mansa-X Special Fund: what it is, who it is not for, and how we are
+  paid to introduce it.
+
+seoTitle: 'Mansa-X Special Fund: Our Role'
+seoDescription: >-
+  The Mansa-X Special Fund from Standard Investment Bank: what it is, who it is not for, the
+  terms SIB publishes, and how Savantho is paid to introduce it.
+whatsappMessage: Hello Savantho, I'd like to talk about whether the Mansa-X Special Fund suits me.
+
+hero:
+  eyebrow: The fund we introduce
+  headline:
+    - text: One fund,
+    - text: introduced openly.
+      emphasis: openly
+  lead: >-
+    The Mansa-X Special Fund is a multi-asset fund run by Standard Investment Bank and regulated
+    by the Capital Markets Authority. We are appointed to introduce it, and we are paid when you
+    invest. Here is everything that follows from that.
+  cta: Ask whether it suits you
+  particularsLabel: Particulars
+  particulars:
+    - term: Provider
+      value: Standard Investment Bank Limited
+    - term: Regulator
+      value: Capital Markets Authority
+    - term: Currencies
+      value: Kenya shillings or US dollars
+    - term: Lock-in
+      value: Six months
+    - term: Our role
+      value: Introducer, paid a commission by SIB
+
+what:
+  label: What it is
+  heading: A fund that trades world markets, in both directions.
+  paragraphs:
+    - >-
+      Mansa-X is a multi-asset fund. Standard Investment Bank invests the money pooled in it
+      across currencies, precious metals, commodities, stock indices, single shares, cash and
+      fixed income, mainly on the major exchanges of New York, London, Frankfurt and Hong Kong.
+    - >-
+      Two features set it apart from an ordinary unit trust. It can take positions that gain
+      when prices fall as well as when they rise, and it can trade amounts larger than its own
+      capital. Both give the managers more room to work, and both mean losses can be larger
+      and faster than in a fund that only buys and holds.
+    - >-
+      You can invest in Kenya shillings or US dollars. Money you put in is locked in for six
+      months. After that you can ask for it back.
+
+role:
+  label: Our part, and how we are paid
+  heading: We introduce. We do not run the fund or hold your money.
+  lead: >-
+    We are an appointed Independent Financial Advisor for Standard Investment Bank Limited.
+    That means a narrow, defined role, and a payment you should know about before anything
+    else.
+  items:
+    - title: We assess whether it fits, in writing.
+      detail: >-
+        Before any introduction we look at your reserve, your debts, your goals and how you
+        would cope with a loss, and write down whether we think the fund suits you, and why.
+    - title: Standard Investment Bank pays us a commission.
+      detail: >-
+        If you invest through us, SIB pays us a commission based on the amount you invest. We
+        do not publish the rate, which is confidential under our agreement, but we always tell
+        you that it is paid and who pays it.
+    - title: We tell you when it is not a fit.
+      detail: >-
+        Being paid by a provider could tempt anyone to push its product. Our answer is to say
+        plainly when it does not suit you, and to set out the alternatives, including doing
+        nothing, in the same document.
+    - title: SIB does everything else.
+      detail: >-
+        Standard Investment Bank opens your account, checks your identity, receives your money
+        and runs the fund. You pay SIB directly, never Savantho.
+
+notFor:
+  label: Who this is not for
+  heading: Most people should not start here.
+  lead: >-
+    This fund is meant for investors who already understand how investments can lose money. If
+    any line below describes you, it is not the right place for your money, and we will say so.
+  prefix: Not if
+  items:
+    - you may need the money within six months. It is locked in for that long.
+    - it is your emergency reserve. A reserve should be in something you can reach at once.
+    - >-
+      you have not invested before, or do not yet understand how a fund can fall in value.
+      Start with a plan, not a product.
+    - a fall in its value would change how your family lives or pays its bills.
+    - you are looking for a fixed or promised return. There is none.
+    - you are still carrying expensive debt. Paying it down usually comes first.
+    - >-
+      you need a Shariah-compliant investment. Standard Investment Bank offers a separate
+      Shariah version; see our Shariah-compliant finance guidance.
+  close: If any of these is you, we will tell you, and we will not introduce you.
+
+suits:
+  label: Who it may suit
+  heading: Investors who can wait, and can afford to be wrong.
+  lead: >-
+    It may suit you if every one of these is true. Even then, it should be one part of a plan,
+    not the whole of it.
+  items:
+    - You already understand investment risk, including that you could lose part of what you put in.
+    - You have a reserve in place, and no debt that should be paid first.
+    - You can leave the money invested for at least the six-month lock-in, and preferably much longer.
+    - You want exposure to global markets, in Kenya shillings or US dollars, alongside your other savings.
+
+terms:
+  label: The terms SIB publishes
+  heading: The fund’s terms, as Standard Investment Bank states them.
+  lead: >-
+    These are SIB’s published terms, not ours. Where SIB’s own pages disagree, we leave the
+    figure out until SIB confirms it. Before you commit, we check the current fact sheet with you
+    and put the charges in writing, with what they would cost on your amount.
+  sourceLabel: Source
+  sources:
+    sib: { label: 'SIB: Mansa-X', href: 'https://sib.co.ke/mansa-x/' }
+    najah: { label: 'SIB Najah: Mansa-X Shariah', href: 'https://sib.co.ke/najah/mansa-x-shariah/' }
+  rows:
+    - term: Provider
+      value: Standard Investment Bank Limited, licensed and regulated by the Capital Markets Authority
+      sources: [sib]
+      asOf: '2026-11-29'
+    - term: Type
+      value: Multi-asset strategy fund that can take long and short positions and use leverage
+      sources: [sib]
+      asOf: '2026-11-29'
+    - term: Currencies
+      value: Kenya shillings (KES) and US dollars (USD)
+      sources: [sib]
+      asOf: '2026-11-29'
+    - term: Minimum investment
+      value: '[[MINIMUM INVESTMENT]]'
+      note: SIB’s pages state different minimums. We are confirming the current one with SIB.
+      sources: [sib, najah]
+      asOf: '2026-11-29'
+    - term: Minimum top-up
+      value: KES 100,000 (USD 1,000)
+      sources: [sib, najah]
+      asOf: '2026-11-29'
+    - term: Lock-in
+      value: Six months
+      sources: [sib, najah]
+      asOf: '2026-11-29'
+    - term: Initial fee
+      value: None
+      sources: [sib, najah]
+      asOf: '2026-11-29'
+    - term: Redemption fee
+      value: None
+      sources: [sib, najah]
+      asOf: '2026-11-29'
+    - term: Financial services charge
+      value: 5%, charged daily across the year
+      sources: [sib, najah]
+      asOf: '2026-11-29'
+    - term: Performance charge
+      value: Charged on gains above a hurdle rate, which differs for KES and USD
+      note: The rates are in SIB’s current fact sheet. We set them out for you in writing.
+      sources: [sib, najah]
+      asOf: '2026-11-29'
+  sourceNote: >-
+    As published by Standard Investment Bank and read on 29 November 2026. Terms change: we
+    check the current fact sheet with you before you commit.
+
+start:
+  label: How to start
+  heading: Four steps, and you can stop after any of them.
+  intro: >-
+    Nothing is invested until you have read our note, seen the charges and decided. Most
+    people who talk to us about Mansa-X end up with a plan first.
+  steps:
+    - step: Talk to us
+      detail: >-
+        A free 20-minute call. We ask about your reserve, your debts, your goals and what you
+        already know about investing.
+    - step: Our written note
+      detail: >-
+        Whether we think it fits and why, the fund’s charges, our commission, and the
+        alternatives, including doing nothing.
+    - step: SIB opens your account
+      detail: >-
+        Standard Investment Bank checks your identity and opens the account. You pay SIB
+        directly, never Savantho.
+    - step: We review it with you
+      detail: >-
+        After the six-month lock-in, and at intervals we agree, we look at it with you
+        against your plan.
+
+faq:
+  label: Questions
+  heading: What people ask about Mansa-X.
+  link: { label: All questions, href: /faq }
+  items:
+    - q: Is my money safe in Mansa-X?
+      a: >-
+        Your money is held by Standard Investment Bank, which is licensed and regulated by the
+        Capital Markets Authority, never by Savantho. That is not the same as safe from loss.
+        The fund’s value can fall as well as rise, it can use leverage, and you could get back
+        less than you invested.
+    - q: Why do you only introduce one fund?
+      a: >-
+        Because it is the only one we are appointed to introduce. We would rather say so than
+        imply we survey the whole market. For decisions outside it, we help you think them
+        through and point you to a licensed adviser where the decision needs one.
+    - q: How much do you earn if I invest?
+      a: >-
+        Standard Investment Bank pays us a commission based on the amount you invest. The rate
+        is confidential under our agreement with SIB, so we do not publish it. We always tell
+        you that it exists and who pays it, in writing, before you commit to anything.
+    - q: Can I invest with SIB directly instead?
+      a: >-
+        Yes. You can contact Standard Investment Bank yourself, and some people prefer to. What
+        we add is the work before the decision: whether the fund fits your plan at all, what it
+        costs you overall, and what else you could do with the money.
+    - q: Is there a Shariah-compliant version?
+      a: >-
+        Standard Investment Bank offers Mansa-X Shariah through SIB Najah, its Islamic
+        investment banking division, reviewed by its own Shariah Advisory Board. It is a
+        separate fund. Our Shariah-compliant finance guidance explains how we look at it, and
+        whether we can introduce you to it.
+    - q: What happens after the six-month lock-in?
+      a: >-
+        You can ask Standard Investment Bank for some or all of your money back, on the terms
+        in its fact sheet at the time. We review the investment with you then, and at the
+        intervals we agree, against the plan it was meant to serve.
+
+related: [wealth-planning, shariah-compliant-finance]
+relatedLabel: Related
+relatedHeading: Where this usually starts.
+disclaimerLabel: Disclaimer

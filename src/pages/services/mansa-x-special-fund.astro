@@ -1,0 +1,139 @@
+---
+/**
+ * /services/mansa-x-special-fund: the one fund Savantho is appointed to introduce
+ * (docs/prompts/PHASE-9-2.md). Not a consultancy service: it is linked from the Grow pillar
+ * but stays out of the six-service catalogue and the Organization's offer catalogue.
+ *
+ * Reads like the summary sheet at the front of a prospectus: particulars, what it is, our
+ * part and how we are paid, who it is NOT for (before who it may suit), the terms SIB
+ * publishes with their sources, how to start, questions, the risk warning and disclaimer.
+ * Text only: no SIB or Mansa-X marks (clause 13.5).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FundHero from '@/components/sections/FundHero.astro';
+import FundClause from '@/components/sections/FundClause.astro';
+import FundNotFor from '@/components/sections/FundNotFor.astro';
+import FundTerms from '@/components/sections/FundTerms.astro';
+import ServiceProcess from '@/components/sections/ServiceProcess.astro';
+import ServiceFaq from '@/components/sections/ServiceFaq.astro';
+import ServiceRelated from '@/components/sections/ServiceRelated.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import DisclaimerNote from '@/components/ui/DisclaimerNote.astro';
+import RiskWarning from '@/components/ui/RiskWarning.astro';
+import { getHub, getPillars, getProducts, getServiceIndex } from '@/lib/services';
+
+const slug = 'mansa-x-special-fund';
+const [{ page }, pillars, index, products] = await Promise.all([
+  getHub(),
+  getPillars(),
+  getServiceIndex(),
+  getProducts(),
+]);
+const product = products.find((x) => x.data.slug === slug);
+if (!product) throw new Error(`src/content/products/${slug}.yaml is required.`);
+const p = product.data;
+const pillar = pillars.find((x) => x.key === p.pillar)!;
+const related = p.related.map((s) => index.get(s)!);
+
+// The page is the FAQPage; `about` names the fund and its provider. Savantho is not the
+// provider and the fund is not in Savantho's offer catalogue.
+const pageLd = {
+  about: {
+    '@type': 'InvestmentFund',
+    name: p.name,
+    provider: { '@type': 'Organization', name: 'Standard Investment Bank Limited' },
+    areaServed: { '@type': 'Country', name: 'Kenya' },
+  },
+  mainEntity: p.faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+let n = 0;
+const num = () => String(++n).padStart(2, '0');
+---
+
+<BaseLayout
+  title={p.seoTitle}
+  description={p.seoDescription}
+  pageType="FAQPage"
+  pageProps={pageLd}
+  whatsapp={{ message: p.whatsappMessage, service: p.slug }}
+>
+  <FundHero product={p} pillar={pillar} page={page} />
+
+  <FundClause
+    id="what"
+    number={num()}
+    label={p.what.label}
+    heading={p.what.heading}
+    paragraphs={p.what.paragraphs}
+  />
+
+  <FundClause
+    id="role"
+    number={num()}
+    label={p.role.label}
+    heading={p.role.heading}
+    lead={p.role.lead}
+    items={p.role.items}
+  />
+
+  <FundNotFor number={num()} notFor={p.notFor} />
+
+  <FundClause
+    id="suits"
+    number={num()}
+    label={p.suits.label}
+    heading={p.suits.heading}
+    lead={p.suits.lead}
+    checks={p.suits.items}
+  />
+
+  <FundTerms number={num()} terms={p.terms} />
+
+  <ServiceProcess
+    number={num()}
+    label={p.start.label}
+    heading={p.start.heading}
+    intro={p.start.intro}
+    steps={p.start.steps}
+  />
+
+  <ServiceFaq
+    number={num()}
+    label={p.faq.label}
+    heading={p.faq.heading}
+    link={p.faq.link}
+    items={p.faq.items}
+  />
+
+  <ServiceRelated
+    number={num()}
+    label={p.relatedLabel}
+    heading={p.relatedHeading}
+    pillarLabel={page.pillarLabel}
+    services={related}
+    pillars={pillars}
+  />
+
+  <div class="shell fund-notes">
+    <RiskWarning />
+    <DisclaimerNote label={p.disclaimerLabel} />
+  </div>
+
+  <CtaBand service={p.slug} message={p.whatsappMessage} location="fund-cta" />
+</BaseLayout>
+
+<style>
+  /* Layered so Tailwind utilities on the same element still win. */
+  @layer components {
+    .fund-notes {
+      display: grid;
+      gap: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+      padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+    }
+  }
+</style>

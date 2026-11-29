@@ -3,7 +3,9 @@
  * /services: one pillar as a register. The pillar's name is set large on the left and drifts
  * a few pixels with the scroll (≤ 24 px); its services are the ruled lines on the right,
  * numbered like clauses (I.1, I.2 …). Trade sits on paper, so the three registers read as
- * separate chapters without adding an ink section.
+ * separate chapters without adding an ink section. A product Savantho introduces (the
+ * Mansa-X Special Fund, Grow) follows the services as an annex: unnumbered and set apart,
+ * because it is not a consultancy service.
  */
 import type { NavPillar, Service } from '@/lib/services';
 import SectionLabel from '@/components/ui/SectionLabel.astro';
@@ -55,6 +57,16 @@ const { pillar, services, pillarLabel, timelineLabel, countLabel, surface = 'ivo
             meta={{ label: timelineLabel, value: s.data.timeline.headline }}
           />
         ))}
+        {pillar.products.length > 0 && (
+          <div class="hpil__annex">
+            {pillar.products.map((x) => (
+              <>
+                <p class="hpil__annex-label eyebrow">{x.label}</p>
+                <ServiceRow index="—" title={x.name} href={x.href} summary={x.summary} />
+              </>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   </div>
@@ -117,6 +129,16 @@ const { pillar, services, pillarLabel, timelineLabel, countLabel, surface = 'ivo
     }
     .hpil__list > :global(.srow:first-child) {
       border-top-color: var(--color-ink);
+    }
+    .hpil__annex {
+      margin-top: 2.5rem;
+    }
+    .hpil__annex-label {
+      color: var(--color-stone);
+      padding-bottom: 0.75rem;
+    }
+    .hpil__annex :global(.srow) {
+      border-top: 3px double var(--color-ink);
     }
   }
 </style>

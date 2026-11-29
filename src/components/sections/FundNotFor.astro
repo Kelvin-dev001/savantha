@@ -1,0 +1,152 @@
+---
+/**
+ * The centre of the fund page: who should not invest. Each line reads as one exclusion in a
+ * schedule ("Not if … "), set large, and the schedule closes on the double rule of a
+ * statement's total with the commitment that follows from it. Placed before "Who it may
+ * suit" on purpose: the reader meets the reasons to stop first.
+ */
+import type { Product } from '@/lib/services';
+import SectionLabel from '@/components/ui/SectionLabel.astro';
+
+interface Props {
+  number: string;
+  notFor: Product['data']['notFor'];
+}
+const { number, notFor: n } = Astro.props;
+---
+
+<section id="not-for" class="nf surface-paper" aria-labelledby="nf-title">
+  <div class="shell section-y">
+    <SectionLabel number={number}>{n.label}</SectionLabel>
+
+    <div class="nf__head">
+      <h2 id="nf-title" class="nf__title" data-reveal="mask">
+        {n.heading}
+      </h2>
+      <p class="nf__lead" data-reveal="fade">
+        {n.lead}
+      </p>
+    </div>
+
+    <ul class="nf__list" data-reveal="stagger">
+      {n.items.map((item) => (
+        <li class="nf__item">
+          <span class="nf__prefix eyebrow">{n.prefix}</span>
+          <span class="nf__text">{item}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="nf__total">
+      <span class="nf__double" data-reveal="rule" aria-hidden="true"></span>
+      <p class="nf__close">{n.close}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Layered so Tailwind utilities on the same element still win. */
+  @layer components {
+    .nf__head {
+      display: grid;
+      gap: 1.5rem var(--gap-x);
+      margin-top: clamp(2.5rem, 1.5rem + 3vw, 5rem);
+    }
+    @media (min-width: 1024px) {
+      .nf__head {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        align-items: end;
+      }
+      .nf__title {
+        grid-column: 1 / span 7;
+      }
+      .nf__lead {
+        grid-column: 8 / span 5;
+      }
+    }
+    .nf__title {
+      font-size: var(--text-d1);
+      line-height: var(--text-d1--line-height);
+      letter-spacing: var(--text-d1--letter-spacing);
+      font-weight: 330;
+      max-width: 14ch;
+    }
+    .nf__lead {
+      color: var(--color-stone);
+      max-width: 48ch;
+    }
+
+    .nf__list {
+      margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+      border-top: 1px solid var(--color-ink);
+    }
+    .nf__item {
+      display: grid;
+      gap: 0.35rem var(--gap-x);
+      padding-block: clamp(1.1rem, 0.9rem + 0.6vw, 1.6rem);
+      border-bottom: 1px solid var(--color-line);
+    }
+    @media (min-width: 768px) {
+      .nf__item {
+        grid-template-columns: 8rem minmax(0, 1fr);
+        align-items: baseline;
+      }
+    }
+    @media (min-width: 1024px) {
+      .nf__item {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+      .nf__prefix {
+        grid-column: 1 / span 2;
+      }
+      .nf__text {
+        grid-column: 3 / span 9;
+      }
+    }
+    .nf__prefix {
+      color: var(--color-stone);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    /* A short struck rule, the site's mark for "not this". */
+    .nf__prefix::before {
+      content: '';
+      width: 0.75rem;
+      height: 1px;
+      background: var(--color-gold);
+    }
+    .nf__text {
+      font-family: var(--font-display);
+      font-size: var(--text-d4);
+      line-height: 1.35;
+      font-weight: 360;
+      max-width: 48ch;
+    }
+
+    .nf__total {
+      margin-top: 0.75rem;
+    }
+    .nf__double {
+      display: block;
+      height: 4px;
+      border-top: 1px solid var(--color-ink);
+      border-bottom: 1px solid var(--color-ink);
+      transform-origin: left;
+    }
+    .nf__close {
+      padding-top: 1.5rem;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: var(--text-d3);
+      line-height: var(--text-d3--line-height);
+      font-weight: 340;
+      max-width: 30ch;
+    }
+    @media (min-width: 1024px) {
+      .nf__close {
+        margin-left: calc((100% + var(--gap-x)) / 12 * 2);
+      }
+    }
+  }
+</style>

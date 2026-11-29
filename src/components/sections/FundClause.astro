@@ -1,0 +1,181 @@
+---
+/**
+ * One numbered clause of the fund page: heading and lead on the left (sticky on wide
+ * screens), the body on the right. Body forms:
+ *   - `paragraphs`: running prose (What it is)
+ *   - `items` with title + detail: a numbered ledger (Our part, and how we are paid)
+ *   - `checks`: short conditions, all of which must hold (Who it may suit)
+ */
+import SectionLabel from '@/components/ui/SectionLabel.astro';
+
+interface Props {
+  id: string;
+  number: string;
+  label: string;
+  heading: string;
+  lead?: string;
+  paragraphs?: string[];
+  items?: { title: string; detail: string }[];
+  checks?: string[];
+  surface?: 'ivory' | 'paper';
+}
+const {
+  id,
+  number,
+  label,
+  heading,
+  lead,
+  paragraphs,
+  items,
+  checks,
+  surface = 'ivory',
+} = Astro.props;
+const clause = Number.parseInt(number, 10);
+const roman = ['i', 'ii', 'iii', 'iv', 'v', 'vi'];
+---
+
+<section
+  id={id}
+  class:list={['fc', { 'surface-paper': surface === 'paper' }]}
+  aria-labelledby={`${id}-title`}
+>
+  <div class="shell section-y">
+    <SectionLabel number={number}>{label}</SectionLabel>
+    <div class="fc__grid">
+      <div class="fc__head">
+        <h2 id={`${id}-title`} class="fc__title" data-reveal="mask">
+          {heading}
+        </h2>
+        {lead && (
+          <p class="fc__lead" data-reveal="fade">
+            {lead}
+          </p>
+        )}
+      </div>
+
+      <div class="fc__body">
+        {paragraphs && (
+          <div class="fc__prose" data-reveal="fade">
+            {paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+        )}
+
+        {items && (
+          <ol class="fc__list" data-reveal="stagger">
+            {items.map((item, i) => (
+              <li class="fc__item">
+                <span class="fc__num eyebrow numerals" aria-hidden="true">
+                  {clause}.{i + 1}
+                </span>
+                <div>
+                  <h3 class="fc__item-title">{item.title}</h3>
+                  <p class="fc__item-detail">{item.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        )}
+
+        {checks && (
+          <ol class="fc__checks" data-reveal="stagger">
+            {checks.map((c, i) => (
+              <li class="fc__check">
+                <span class="fc__num eyebrow" aria-hidden="true">
+                  ({roman[i]})
+                </span>
+                <span>{c}</span>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Layered so Tailwind utilities on the same element still win. */
+  @layer components {
+    .fc__grid {
+      display: grid;
+      gap: 3rem var(--gap-x);
+      margin-top: clamp(2.5rem, 1.5rem + 3vw, 5rem);
+    }
+    @media (min-width: 1024px) {
+      .fc__grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        align-items: start;
+      }
+      .fc__head {
+        grid-column: 1 / span 5;
+        position: sticky;
+        top: calc(var(--header-h) + 2rem);
+      }
+      .fc__body {
+        grid-column: 7 / span 6;
+      }
+    }
+    .fc__title {
+      font-size: var(--text-d2);
+      line-height: var(--text-d2--line-height);
+      letter-spacing: var(--text-d2--letter-spacing);
+      font-weight: 340;
+      max-width: 16ch;
+    }
+    .fc__lead {
+      margin-top: 1.5rem;
+      color: var(--color-stone);
+      max-width: 46ch;
+    }
+
+    .fc__prose {
+      display: grid;
+      gap: 1.25em;
+      max-width: 60ch;
+    }
+    .fc__prose p:first-child {
+      font-family: var(--font-display);
+      font-size: var(--text-d4);
+      line-height: 1.4;
+      font-weight: 360;
+    }
+    .fc__prose p + p {
+      color: var(--color-stone);
+    }
+
+    .fc__list,
+    .fc__checks {
+      border-top: 1px solid var(--color-ink);
+    }
+    .fc__item,
+    .fc__check {
+      display: grid;
+      grid-template-columns: 3rem minmax(0, 1fr);
+      gap: 0 0.75rem;
+      padding-block: 1.5rem;
+      border-bottom: 1px solid var(--color-line);
+    }
+    .fc__num {
+      color: var(--color-stone);
+      padding-top: 0.35rem;
+    }
+    .fc__item-title {
+      font-size: var(--text-d4);
+      line-height: var(--text-d4--line-height);
+      font-weight: 400;
+    }
+    .fc__item-detail {
+      margin-top: 0.5rem;
+      color: var(--color-stone);
+      max-width: 52ch;
+    }
+    .fc__check {
+      padding-block: 1.25rem;
+      font-family: var(--font-display);
+      font-size: 1.1875rem;
+      line-height: 1.45;
+    }
+  }
+</style>

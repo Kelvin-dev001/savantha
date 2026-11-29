@@ -238,8 +238,12 @@ export function start(cfg: AnalyticsConfig) {
   const choice = readChoice() ?? (navigator.globalPrivacyControl ? 'denied' : null);
   if (choice === 'granted') enable(cfg);
   else if (choice === null) {
-    // Wait until the page has settled, so the banner never competes with the hero.
-    const later = window.requestIdleCallback ?? ((fn: () => void) => setTimeout(fn, 600));
+    // Wait until the page has settled, so the banner never competes with the hero, but no
+    // longer than 2.5 s: on a busy device the browser may not go idle for a long time.
+    const later = (fn: () => void) =>
+      window.requestIdleCallback
+        ? window.requestIdleCallback(fn, { timeout: 2500 })
+        : setTimeout(fn, 600);
     later(() => show(false));
   }
 }

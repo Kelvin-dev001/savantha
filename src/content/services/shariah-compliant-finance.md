@@ -67,6 +67,44 @@ principles:
         the principles prohibit, directly or through a partner.
   reviewerLabel: Our Shariah reviewer
   reviewer: '[[NAME, CREDENTIALS]]'
+# Phase 9.2. Facts only as SIB Najah publishes them (read 2026-11-29). `introduced` stays
+# false until SIB confirms the appointment covers Mansa-X Shariah (open question S1): the
+# agreement names only the Mansa-X Special Fund.
+fund:
+  label: Where a fund is needed
+  heading: Mansa-X Shariah, and how we look at it.
+  paragraphs:
+    - >-
+      Standard Investment Bank offers a Shariah version of its Mansa-X fund, called Mansa-X
+      Shariah, through SIB Najah, its Islamic investment banking division. SIB describes it as
+      a multi-asset fund, regulated and domiciled in Kenya, that invests in assets such as
+      sukuk, Islamic indices, halal equities and Islamic real estate.
+    - >-
+      SIB states that the fund's own Shariah Advisory Board reviews its investment decisions,
+      and that it avoids interest (riba), excessive uncertainty (gharar) and non-compliant
+      industries. That is the board's view, not a ruling of ours. We read the fund's structure
+      against the same five questions above and tell you in writing what we find, including
+      anything you may want your own scholar to look at.
+    - >-
+      A Shariah screen decides what the money may be invested in. It does not make an
+      investment safer: the fund can still fall in value, and you can get back less than you put
+      in.
+  introduced: false
+  introducedText: >-
+    We are appointed to introduce clients to Mansa-X Shariah. Standard Investment Bank pays us a
+    commission if you invest, and we tell you so in writing before you commit.
+  notIntroduced: >-
+    We are confirming with Standard Investment Bank whether our appointment covers Mansa-X
+    Shariah. Until it does, we do not introduce clients to it: ask us where things stand, or
+    contact SIB Najah directly. Either way, we can explain how the fund is structured and
+    screened.
+  boardLabel: The fund's Shariah Advisory Board
+  board: '[[SHARIAH BOARD MEMBERS]]'
+  boardNote: Named as SIB publishes them, once SIB confirms the current members.
+  sources:
+    - { label: 'SIB Najah: Mansa-X Shariah', href: 'https://sib.co.ke/najah/mansa-x-shariah/' }
+  sourceNote: As published by SIB Najah and read on 29 November 2026.
+riskWarning: compact
 deliverables:
   - title: An options paper
     detail: >-

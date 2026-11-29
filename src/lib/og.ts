@@ -89,6 +89,13 @@ export function getOgCards(): Promise<OgCard[]> {
           lines: [lastWordEmphasis(s.data.title)],
         };
       }),
+      ...pillars.flatMap((p) =>
+        p.products.map((x) => ({
+          key: `services/${x.slug}`,
+          eyebrow: `${hub.page.pillarLabel} ${p.numeral} · ${x.label}`,
+          lines: [lastWordEmphasis(x.name)],
+        })),
+      ),
       { key: 'insights', eyebrow: pages.insights.eyebrow, lines: pages.insights.headline },
       ...insights.categories
         .filter((c) => c.count > 0)

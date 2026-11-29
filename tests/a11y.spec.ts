@@ -81,7 +81,10 @@ test.describe('without JavaScript', () => {
 
 // Services: every page carries its own WhatsApp message, 5–6 FAQs, "What happens next";
 // Grow-pillar pages repeat the disclaimer in the page (not only in the footer).
-const servicePages = all.filter((r) => /^\/services\/[^/]+$/.test(r));
+// The Mansa-X page lives under /services but is a product, not a service (tests/fund.spec.ts).
+const servicePages = all.filter(
+  (r) => /^\/services\/[^/]+$/.test(r) && r !== '/services/mansa-x-special-fund',
+);
 test('six service pages are built', () => {
   expect(servicePages).toHaveLength(6);
 });
@@ -103,7 +106,11 @@ for (const route of servicePages) {
 }
 test('services hub links to all six services and three pillars', async ({ page }) => {
   await page.goto('/services');
-  await expect(page.locator('.srow__link')).toHaveCount(6);
+  await expect(page.locator('.hpil__list > .srow .srow__link')).toHaveCount(6);
+  await expect(page.locator('.hpil__annex .srow__link')).toHaveAttribute(
+    'href',
+    '/services/mansa-x-special-fund',
+  );
   for (const key of ['grow', 'trade', 'build']) {
     await expect(page.locator(`section#${key}`)).toHaveCount(1);
   }

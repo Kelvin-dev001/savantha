@@ -2,7 +2,7 @@
 
 Every placeholder on the site is listed here. Text placeholders use `[[SQUARE BRACKETS]]`; elements carry `data-placeholder="true"` and show a dashed outline while `PUBLIC_SHOW_PLACEHOLDERS=true`.
 
-Last updated: 2026-11-29 (Phase 9.1: registration facts confirmed; commission disclosed)
+Last updated: 2026-11-29 (Phase 9.2: Mansa-X page, credentials band, risk warnings)
 
 ## Identity and registration
 
@@ -104,6 +104,10 @@ About copy: `src/content/about/about.yaml`. Contact page and enquiry form: `src/
 | `[[CISI CERTIFICATE HOLDER]]` | `about.yaml` → `record` (Qualifications row: "CISI Level 2 … held by") | Name of the individual the CISI Level 2 certificate is held in (the client confirmed on 2026-11-29 that the certificate is held) |
 | Fee principles | `about.yaml` → `fees`; `disclaimer-details.md` → "How we are paid" | **Advocate sign-off** on the Phase 9.1 commission disclosure (Standard Investment Bank pays commission on Mansa-X investments; conflict handling; Mansa-X is the only product introduced) and on "Referrals are disclosed". Never state the commission rate (SIB agreement, clause 8) |
 | SIB and Mansa-X marks | Nowhere yet (text only) | SIB’s **written** approval before any SIB or Mansa-X logo, wordmark or other brand asset is used (clause 13.5) |
+| `[[MINIMUM INVESTMENT]]` | `src/content/products/mansa-x-special-fund.yaml` → `terms.rows` (`/services/mansa-x-special-fund`, section 05) | Current minimum initial investment, confirmed by SIB: its Mansa-X page says KES 250,000, its Shariah page KES 100,000 |
+| `[[SHARIAH BOARD MEMBERS]]` | `shariah-compliant-finance.md` → `fund.board` (`/services/shariah-compliant-finance`, fund clause) | Current members of the Mansa-X Shariah Advisory Board, as SIB publishes them |
+| Mansa-X Shariah introduction | `shariah-compliant-finance.md` → `fund.introduced` (`false`) | SIB to confirm whether the appointment covers Mansa-X Shariah; then flip to `true` (the page switches to `introducedText`) |
+| Fund terms | `mansa-x-special-fund.yaml` → `terms` (every row has `sources` and `asOf`) | Re-check against SIB’s current fact sheet each quarter, and update `asOf` and `sourceNote` |
 | Values in practice | `about.yaml` → `values` | Confirm Savantho can stand behind each "In practice" line |
 | Office map | `/contact`, "The quickest way" column (generated SVG placeholder, 8:5) | Office address, then a static map image or an embed decision (an embed would need a privacy-notice line and CSP entry) |
 | WhatsApp language and hours line | `contact.yaml` → `ways.whatsapp.body` | Confirm "Write in English or Kiswahili, at any hour; we reply in working hours" |

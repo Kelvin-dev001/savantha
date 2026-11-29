@@ -33,7 +33,7 @@ const rows = r.rows.map((row) => ({
 const parts = (v: string) => v.split(/(\[\[.+?\]\])/).filter(Boolean);
 ---
 
-<section class="rec surface-paper" aria-labelledby="rec-title">
+<section id="record" class="rec surface-paper" aria-labelledby="rec-title">
   <div class="shell section-y">
     <SectionLabel number={number}>{r.label}</SectionLabel>
 

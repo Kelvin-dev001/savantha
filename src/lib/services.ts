@@ -10,6 +10,7 @@ export type Service = CollectionEntry<'services'>;
 export type PillarKey = Service['data']['pillar'];
 export type ServiceSlug = Service['data']['slug'];
 export type Hub = CollectionEntry<'servicesHub'>['data'];
+export type Product = CollectionEntry<'products'>;
 
 export interface NavService {
   slug: ServiceSlug;
@@ -25,6 +26,15 @@ export interface NavPillar {
   line: string;
   intro: string;
   services: NavService[];
+  /** Products Savantho is appointed to introduce, linked from the pillar but not services. */
+  products: NavProduct[];
+}
+export interface NavProduct {
+  slug: string;
+  name: string;
+  label: string;
+  summary: string;
+  href: string;
 }
 
 export const serviceHref = (slug: string) => `/services/${slug}`;
@@ -55,12 +65,36 @@ const toNav = (s: Service): NavService => ({
   pillar: s.data.pillar,
 });
 
-/** The three pillars with their services, in order. */
+/** Products (today only the Mansa-X Special Fund). Each lives at /services/<slug>. */
+export async function getProducts(): Promise<Product[]> {
+  const [all, services] = await Promise.all([getCollection('products'), getCollection('services')]);
+  const taken = new Set(services.map((s) => s.id));
+  for (const p of all) {
+    if (p.id !== p.data.slug)
+      throw new Error(
+        `src/content/products/${p.id}.yaml: slug "${p.data.slug}" must match the file name.`,
+      );
+    if (taken.has(p.data.slug))
+      throw new Error(`Product slug "${p.data.slug}" collides with a service.`);
+  }
+  return all;
+}
+
+const toNavProduct = (p: Product): NavProduct => ({
+  slug: p.data.slug,
+  name: p.data.name,
+  label: p.data.navLabel,
+  summary: p.data.navSummary,
+  href: serviceHref(p.data.slug),
+});
+
+/** The three pillars with their services (and any products), in order. */
 export async function getPillars(): Promise<NavPillar[]> {
-  const [hub, services] = await Promise.all([getHub(), getServices()]);
+  const [hub, services, products] = await Promise.all([getHub(), getServices(), getProducts()]);
   return hub.pillars.map((p) => ({
     ...p,
     services: services.filter((s) => s.data.pillar === p.key).map(toNav),
+    products: products.filter((x) => x.data.pillar === p.key).map(toNavProduct),
   }));
 }
 

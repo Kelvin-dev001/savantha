@@ -1,0 +1,156 @@
+---
+/**
+ * Service page: the fund a client could use (the Shariah page: Mansa-X Shariah). Facts as
+ * the provider publishes them, the provider's board kept distinct from Savantho's own
+ * reviewer, and one plain statement of whether Savantho introduces the fund. That statement
+ * follows `fund.introduced`, which stays false until SIB confirms the appointment covers it.
+ * The compact risk warning closes the clause.
+ */
+import type { Service } from '@/lib/services';
+import { isPlaceholder } from '@/config/site';
+import SectionLabel from '@/components/ui/SectionLabel.astro';
+import Ph from '@/components/ui/Ph.astro';
+import RiskWarning from '@/components/ui/RiskWarning.astro';
+
+interface Props {
+  number: string;
+  fund: NonNullable<Service['data']['fund']>;
+}
+const { number, fund: f } = Astro.props;
+---
+
+<section id="fund" class="sfu" aria-labelledby="sfu-title">
+  <div class="shell section-y">
+    <SectionLabel number={number}>{f.label}</SectionLabel>
+
+    <div class="sfu__grid">
+      <div class="sfu__head">
+        <h2 id="sfu-title" class="sfu__title" data-reveal="mask">
+          {f.heading}
+        </h2>
+        <p class="sfu__status" data-fund-introduced={String(f.introduced)}>
+          {f.introduced ? f.introducedText : f.notIntroduced}
+        </p>
+      </div>
+
+      <div class="sfu__body">
+        <div class="sfu__prose" data-reveal="fade">
+          {f.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+
+        <dl class="sfu__board">
+          <dt class="eyebrow">{f.boardLabel}</dt>
+          <dd>
+            {isPlaceholder(f.board) ? <Ph>{f.board}</Ph> : f.board}
+            <span class="sfu__note">{f.boardNote}</span>
+          </dd>
+        </dl>
+
+        <p class="sfu__source">
+          {f.sourceNote}{' '}
+          {f.sources.map((s) => (
+            <a href={s.href} rel="noopener">
+              {s.label}
+            </a>
+          ))}
+        </p>
+      </div>
+    </div>
+
+    <RiskWarning variant="compact" class="sfu__risk" />
+  </div>
+</section>
+
+<style>
+  /* Layered so Tailwind utilities on the same element still win. */
+  @layer components {
+    .sfu__grid {
+      display: grid;
+      gap: 3rem var(--gap-x);
+      margin-top: clamp(2.5rem, 1.5rem + 3vw, 5rem);
+    }
+    @media (min-width: 1024px) {
+      .sfu__grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        align-items: start;
+      }
+      .sfu__head {
+        grid-column: 1 / span 5;
+      }
+      .sfu__body {
+        grid-column: 7 / span 6;
+      }
+    }
+    .sfu__title {
+      font-size: var(--text-d2);
+      line-height: var(--text-d2--line-height);
+      letter-spacing: var(--text-d2--letter-spacing);
+      font-weight: 340;
+      max-width: 15ch;
+    }
+    .sfu__status {
+      margin-top: 1.75rem;
+      padding-left: 1.25rem;
+      border-left: 1px solid var(--color-gold);
+      max-width: 44ch;
+      color: var(--color-ink);
+    }
+    .sfu__prose {
+      display: grid;
+      gap: 1.25em;
+      max-width: 60ch;
+    }
+    .sfu__prose p:first-child {
+      font-family: var(--font-display);
+      font-size: var(--text-d4);
+      line-height: 1.4;
+      font-weight: 360;
+    }
+    .sfu__prose p + p {
+      color: var(--color-stone);
+    }
+    .sfu__board {
+      display: grid;
+      gap: 0.4rem;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-ink);
+    }
+    .sfu__board dt {
+      color: var(--color-stone);
+    }
+    .sfu__board dd {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+    }
+    .sfu__note {
+      display: block;
+      margin-top: 0.25rem;
+      font-family: var(--font-sans);
+      font-size: var(--text-small);
+      color: var(--color-stone);
+    }
+    .sfu__source {
+      margin-top: 1.5rem;
+      font-size: var(--text-small);
+      line-height: var(--text-small--line-height);
+      color: var(--color-stone);
+    }
+    .sfu__source a {
+      display: inline-block;
+      padding-block: 0.25rem;
+      color: var(--color-ink);
+      text-decoration: underline;
+      text-decoration-color: var(--color-line);
+      text-underline-offset: 3px;
+    }
+    .sfu__source a:hover {
+      text-decoration-color: var(--color-royal);
+    }
+    .sfu :global(.sfu__risk) {
+      margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+    }
+  }
+</style>

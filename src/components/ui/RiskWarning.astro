@@ -1,0 +1,110 @@
+---
+/**
+ * Product risk warning, on every page whose subject is the Mansa-X Special Fund
+ * (docs/prompts/PHASE-9-2.md §2). Text lives in src/content/legal/risk-warning.md so the
+ * advocate reviews it with the other legal copy.
+ *
+ * Drawn like the total line of a statement: a double ink rule above and below, the label in
+ * the margin. Never dismissible, never collapsed. `compact` is the short form with a link to
+ * the fund page, for pages that discuss the fund in passing.
+ */
+import { getEntry, render } from 'astro:content';
+import Button from '@/components/ui/Button.astro';
+
+interface Props {
+  variant?: 'full' | 'compact';
+  class?: string;
+}
+const { variant = 'full', class: className = '' } = Astro.props;
+
+const entry = await getEntry('legal', 'risk-warning');
+if (!entry) throw new Error('src/content/legal/risk-warning.md is required (compliance).');
+const { label, compact, compactLink } = entry.data;
+if (!label || !compact || !compactLink)
+  throw new Error('risk-warning.md needs label, compact and compactLink in its frontmatter.');
+const { Content } = await render(entry);
+const id = `risk-${variant}`;
+---
+
+<aside
+  class:list={['risk-warning', `risk-warning--${variant}`, className]}
+  role="note"
+  aria-labelledby={id}
+>
+  <p id={id} class="risk-warning__label eyebrow">
+    {label}
+  </p>
+  <div class="risk-warning__body">
+    {variant === 'full' ? (
+      <Content />
+    ) : (
+      <>
+        <p>{compact}</p>
+        <Button href={compactLink.href} variant="text" class="risk-warning__link">
+          {compactLink.label}
+        </Button>
+      </>
+    )}
+  </div>
+</aside>
+
+<style>
+  /* Layered so Tailwind utilities on the same element still win. */
+  @layer components {
+    .risk-warning {
+      display: grid;
+      gap: 0.75rem var(--gap-x);
+      padding-block: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+      border-block: 3px double var(--color-ink);
+      background: var(--color-paper);
+    }
+    @media (min-width: 1024px) {
+      .risk-warning {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+      .risk-warning__label {
+        grid-column: 1 / span 3;
+        padding-top: 0.3rem;
+      }
+      .risk-warning__body {
+        grid-column: 4 / span 8;
+      }
+    }
+    .risk-warning__label {
+      color: var(--color-ink);
+    }
+    .risk-warning__body {
+      max-width: 68ch;
+      color: var(--color-ink);
+    }
+    .risk-warning__body :global(p + p) {
+      margin-top: 1em;
+    }
+    .risk-warning__body :global(strong) {
+      font-weight: 650;
+    }
+    .risk-warning--full .risk-warning__body :global(p:first-child) {
+      font-family: var(--font-display);
+      font-size: 1.1875rem;
+      line-height: 1.5;
+    }
+    .risk-warning--full .risk-warning__body :global(p:first-child strong) {
+      font-weight: 500;
+    }
+    .risk-warning--full .risk-warning__body :global(p + p),
+    .risk-warning--compact .risk-warning__body {
+      font-size: var(--text-small);
+      line-height: var(--text-small--line-height);
+    }
+    .risk-warning--full .risk-warning__body :global(p + p) {
+      color: var(--color-stone);
+    }
+    .risk-warning :global(.risk-warning__link) {
+      margin-top: 0.75rem;
+      font-size: var(--text-small);
+      /* Long link labels wrap at 360 px instead of pushing the page sideways. */
+      white-space: normal;
+      text-align: left;
+    }
+  }
+</style>

@@ -5,6 +5,7 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import SectionLabel from '@/components/ui/SectionLabel.astro';
+import Button from '@/components/ui/Button.astro';
 
 interface Props {
   number: string;
@@ -37,6 +38,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <div>
               <h3 class="fees__item-title">{item.title}</h3>
               <p class="fees__detail">{item.detail}</p>
+              {item.link && (
+                <Button href={item.link.href} variant="text" class="fees__link">
+                  {item.link.label}
+                </Button>
+              )}
             </div>
           </li>
         ))}
@@ -55,6 +61,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <style>
   /* Layered so Tailwind utilities on the same element still win. */
   @layer components {
+    .fees__item :global(.fees__link) {
+      margin-top: 0.5rem;
+      font-size: var(--text-small);
+      /* Long link labels wrap at 360 px instead of pushing the page sideways. */
+      white-space: normal;
+      text-align: left;
+    }
     .fees__grid {
       display: grid;
       gap: 3rem var(--gap-x);

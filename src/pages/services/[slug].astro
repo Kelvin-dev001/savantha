@@ -6,6 +6,7 @@
  * then numbered clauses: who it is for, (screening principles, Shariah only), what you get
  * and what we do not do, how the work runs, the typical timeline, questions, related
  * services. Grow-pillar pages carry the disclaimer in the page, not only in the footer.
+ * Pages that discuss the Mansa-X funds also carry <RiskWarning /> (PHASE-9-2.md §2).
  * The closing call to action prefills the service's own WhatsApp message.
  */
 import type { GetStaticPaths } from 'astro';
@@ -13,6 +14,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import ServiceHero from '@/components/sections/ServiceHero.astro';
 import ServiceAudience from '@/components/sections/ServiceAudience.astro';
 import ServicePrinciples from '@/components/sections/ServicePrinciples.astro';
+import ServiceFund from '@/components/sections/ServiceFund.astro';
 import ServiceDeliverables from '@/components/sections/ServiceDeliverables.astro';
 import ServiceProcess from '@/components/sections/ServiceProcess.astro';
 import ServiceTimeline from '@/components/sections/ServiceTimeline.astro';
@@ -20,6 +22,7 @@ import ServiceFaq from '@/components/sections/ServiceFaq.astro';
 import ServiceRelated from '@/components/sections/ServiceRelated.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import DisclaimerNote from '@/components/ui/DisclaimerNote.astro';
+import RiskWarning from '@/components/ui/RiskWarning.astro';
 import { getHub, getPillars, getServiceIndex, getServices, type Service } from '@/lib/services';
 import { site } from '@/config/site';
 import { ids } from '@/lib/seo';
@@ -83,6 +86,8 @@ const num = () => String(++n).padStart(2, '0');
 
   {s.principles && <ServicePrinciples number={num()} principles={s.principles} />}
 
+  {s.fund && <ServiceFund number={num()} fund={s.fund} />}
+
   <ServiceDeliverables
     number={num()}
     label={sections.deliverables.label}
@@ -129,6 +134,8 @@ const num = () => String(++n).padStart(2, '0');
 
   {s.pillar === 'grow' && (
     <div class="shell service-note">
+      {/* The fund clause carries its own warning; other pages naming Mansa-X carry it here. */}
+      {s.riskWarning && !s.fund && <RiskWarning variant={s.riskWarning} />}
       <DisclaimerNote label={page.disclaimerLabel} />
     </div>
   )}
@@ -140,6 +147,8 @@ const num = () => String(++n).padStart(2, '0');
   /* Layered so Tailwind utilities on the same element still win. */
   @layer components {
     .service-note {
+      display: grid;
+      gap: clamp(2rem, 1.5rem + 1.5vw, 3rem);
       padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
     }
   }

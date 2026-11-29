@@ -62,6 +62,13 @@ export const GET: APIRoute = async () => {
             `- [${s.data.title}](${url(`/services/${s.data.slug}`)}) (${p.title}): ${oneLine(s.data.summary)}`,
         ),
     ),
+    // Products are not services: listed after them, labelled for what they are.
+    ...pillars.flatMap((p) =>
+      p.products.map(
+        (x) =>
+          `- [${x.name}](${url(x.href)}) (${p.title}, ${x.label.charAt(0).toLowerCase()}${x.label.slice(1)}): ${oneLine(x.summary)}`,
+      ),
+    ),
     '',
     `## ${t.boundariesHeading}`,
     '',

@@ -1,0 +1,183 @@
+---
+/**
+ * Fund page hero, on ivory: the front sheet of a prospectus summary. Breadcrumb, eyebrow,
+ * headline and the answer-first lead on the left; the particulars (provider, regulator,
+ * currencies, lock-in, our role) as a ruled ledger on the right. Text only: no SIB or
+ * Mansa-X marks (SIB agreement, clause 13.5).
+ */
+import type { Hub, NavPillar, Product } from '@/lib/services';
+import { whatsappLink } from '@/lib/contact';
+import Breadcrumb from '@/components/ui/Breadcrumb.astro';
+import Button from '@/components/ui/Button.astro';
+import Headline from '@/components/ui/Headline.astro';
+
+interface Props {
+  product: Product['data'];
+  pillar: NavPillar;
+  page: Hub['page'];
+}
+const { product: p, pillar, page } = Astro.props;
+---
+
+<section class="fh" aria-labelledby="fh-title">
+  <div class="shell fh__inner">
+    <Breadcrumb
+      label={page.breadcrumbLabel}
+      items={[
+        { label: page.breadcrumb, href: '/services' },
+        { label: pillar.title, href: `/services#${pillar.key}` },
+        { label: p.name },
+      ]}
+    />
+
+    <div class="fh__grid">
+      <div class="fh__main">
+        <p class="fh__eyebrow eyebrow numerals">
+          <span class="fh__eyebrow-rule" aria-hidden="true"></span>
+          <span>
+            {page.pillarLabel} {pillar.numeral} <span aria-hidden="true">—</span>
+            {pillar.title} <span aria-hidden="true">·</span>
+            {p.hero.eyebrow}
+          </span>
+        </p>
+        <h1 id="fh-title" class="fh__title" data-reveal="mask">
+          <span class="fh__name">{p.name}</span>
+          <Headline lines={p.hero.headline} />
+        </h1>
+        <p class="fh__lead text-lead" data-reveal="fade">
+          {p.hero.lead}
+        </p>
+        <div class="fh__actions">
+          <span class="magnetic fh__primary" data-magnetic>
+            <Button
+              href={whatsappLink(undefined, p.whatsappMessage)}
+              size="lg"
+              icon="whatsapp"
+              data-track="whatsapp_click"
+              data-track-service={p.slug}
+              data-track-location="fund-hero"
+            >
+              {p.hero.cta}
+            </Button>
+          </span>
+          <Button href="#not-for" variant="text">
+            {p.notFor.label}
+          </Button>
+        </div>
+      </div>
+
+      <aside class="fh__facts" aria-labelledby="fh-facts">
+        <h2 id="fh-facts" class="fh__facts-label eyebrow">
+          {p.hero.particularsLabel}
+        </h2>
+        <dl class="fh__dl" data-reveal="stagger">
+          {p.hero.particulars.map((f) => (
+            <div class="fh__fact">
+              <dt class="eyebrow">{f.term}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Layered so Tailwind utilities on the same element still win. */
+  @layer components {
+    .fh__inner {
+      padding-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+      padding-bottom: clamp(3.5rem, 2rem + 4vw, 6rem);
+      border-bottom: 1px solid var(--color-ink);
+    }
+    .fh__grid {
+      display: grid;
+      gap: 3rem var(--gap-x);
+      margin-top: clamp(2.5rem, 1.5rem + 4vw, 5.5rem);
+    }
+    @media (min-width: 1024px) {
+      .fh__grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        align-items: end;
+      }
+      .fh__main {
+        grid-column: 1 / span 7;
+      }
+      .fh__facts {
+        grid-column: 9 / span 4;
+      }
+    }
+    .fh__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--color-stone);
+    }
+    .fh__eyebrow-rule {
+      flex: none;
+      width: 2.5rem;
+      height: 1px;
+      background: var(--color-gold);
+    }
+    .fh__title {
+      margin-top: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+      font-size: clamp(2.625rem, 1.5rem + 4.4vw, 5.75rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      font-weight: 330;
+      max-width: 12ch;
+    }
+    /* The fund's name, set small above the statement: the page is about our role. */
+    .fh__name {
+      display: block;
+      margin-bottom: 0.6em;
+      font-family: var(--font-sans);
+      font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.0625rem);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+    }
+    .fh__lead {
+      margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+      color: var(--color-stone);
+      max-width: 54ch;
+    }
+    .fh__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 2rem;
+      margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+    }
+    @media (max-width: 639.98px) {
+      .fh__primary,
+      .fh__primary :global(.btn) {
+        width: 100%;
+      }
+    }
+    .fh__facts-label {
+      color: var(--color-stone);
+      padding-bottom: 1rem;
+    }
+    .fh__dl {
+      border-top: 1px solid var(--color-ink);
+    }
+    .fh__fact {
+      display: grid;
+      grid-template-columns: 7rem minmax(0, 1fr);
+      gap: 1rem;
+      align-items: baseline;
+      padding-block: 0.9rem;
+      border-bottom: 1px solid var(--color-line);
+    }
+    .fh__fact dt {
+      color: var(--color-stone);
+    }
+    .fh__fact dd {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      line-height: 1.35;
+    }
+  }
+</style>

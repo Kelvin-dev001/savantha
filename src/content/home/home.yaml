@@ -30,6 +30,25 @@ hero:
       - title: A written proposal
         detail: Scope, fees and risks, set out plainly.
 
+# Credentials band, directly under the hero (outside the 01–07 sequence). Text only: no SIB
+# or Mansa-X logos without SIB's written approval (agreement, clause 13.5). Keep the full
+# phrase "appointed Independent Financial Advisor for Standard Investment Bank" (CLAUDE.md).
+credentials:
+  label: On the record
+  items:
+    - term: Appointment
+      value: Appointed Independent Financial Advisor for Standard Investment Bank
+      detail: Introducing clients to the Mansa-X Special Fund, and paid a commission to do so.
+      href: /services/mansa-x-special-fund
+    - term: Qualification
+      value: CISI Level 2
+      detail: Chartered Institute for Securities and Investment.
+      href: /about#record
+    - term: Company registration
+      from: registration
+      detail: A private limited company, incorporated in Kenya.
+      href: /about#record
+
 # 01 — Who we help. The heading is one sentence; each audience phrase carries a footnote
 # number, and the footnotes below expand on it.
 audiences:

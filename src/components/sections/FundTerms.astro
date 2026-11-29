@@ -1,0 +1,255 @@
+---
+/**
+ * "The terms SIB publishes": the fund's published terms as a ruled table, each row with its
+ * source. Values still awaiting SIB ([[PLACEHOLDER]]) render as placeholders, never as a
+ * guess. The source note closes the table with the date the terms were read.
+ */
+import type { Product } from '@/lib/services';
+import { isPlaceholder } from '@/config/site';
+import Ph from '@/components/ui/Ph.astro';
+import SectionLabel from '@/components/ui/SectionLabel.astro';
+
+interface Props {
+  number: string;
+  terms: Product['data']['terms'];
+}
+const { number, terms: t } = Astro.props;
+const parts = (v: string) => v.split(/(\[\[.+?\]\])/).filter(Boolean);
+const used = [...new Set(t.rows.flatMap((r) => r.sources))];
+// Sources are footnoted by letter (a, b …) in the table and named in full below it.
+const mark = (k: string) => String.fromCharCode(97 + used.indexOf(k));
+---
+
+<section id="terms" class="ft" aria-labelledby="ft-title">
+  <div class="shell section-y">
+    <SectionLabel number={number}>{t.label}</SectionLabel>
+
+    <div class="ft__grid">
+      <div class="ft__head">
+        <h2 id="ft-title" class="ft__title" data-reveal="mask">
+          {t.heading}
+        </h2>
+        <p class="ft__lead" data-reveal="fade">
+          {t.lead}
+        </p>
+      </div>
+
+      <div class="ft__body">
+        <table class="ft__table">
+          <caption class="sr-only">{t.heading}</caption>
+          <thead class="sr-only">
+            <tr>
+              <th scope="col">{t.label}</th>
+              <th scope="col">{t.heading}</th>
+              <th scope="col">{t.sourceLabel}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {t.rows.map((row) => (
+              <tr class="ft__row">
+                <th scope="row" class="ft__term eyebrow">
+                  {row.term}
+                </th>
+                <td class="ft__value">
+                  <span class="ft__value-text numerals">
+                    {parts(row.value).map((p) => (isPlaceholder(p) ? <Ph>{p}</Ph> : p))}
+                  </span>
+                  {row.note && <span class="ft__note">{row.note}</span>}
+                </td>
+                <td class="ft__src">
+                  {row.sources.map((k) => (
+                    <a
+                      href={t.sources[k]!.href}
+                      class="ft__src-link numerals"
+                      rel="noopener"
+                      aria-label={`${t.sourceLabel}: ${t.sources[k]!.label}`}
+                    >
+                      {mark(k)}
+                    </a>
+                  ))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <div class="ft__foot">
+          <span class="ft__double" aria-hidden="true"></span>
+          <p class="ft__source-note">{t.sourceNote}</p>
+          <p class="ft__sources">
+            <span class="eyebrow">{t.sourceLabel}</span>
+            {used.map((k) => (
+              <a href={t.sources[k]!.href} rel="noopener">
+                <span class="ft__mark" aria-hidden="true">
+                  {mark(k)}
+                </span>
+                {t.sources[k]!.label}
+              </a>
+            ))}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Layered so Tailwind utilities on the same element still win. */
+  @layer components {
+    .ft__grid {
+      display: grid;
+      gap: 3rem var(--gap-x);
+      margin-top: clamp(2.5rem, 1.5rem + 3vw, 5rem);
+    }
+    @media (min-width: 1024px) {
+      .ft__grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        align-items: start;
+      }
+      .ft__head {
+        grid-column: 1 / span 4;
+        position: sticky;
+        top: calc(var(--header-h) + 2rem);
+      }
+      .ft__body {
+        grid-column: 5 / span 8;
+      }
+    }
+    .ft__title {
+      font-size: var(--text-d2);
+      line-height: var(--text-d2--line-height);
+      letter-spacing: var(--text-d2--letter-spacing);
+      font-weight: 340;
+      max-width: 16ch;
+    }
+    .ft__lead {
+      margin-top: 1.5rem;
+      color: var(--color-stone);
+      max-width: 46ch;
+    }
+
+    .ft__table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--color-ink);
+    }
+    .ft__row {
+      border-bottom: 1px solid var(--color-line);
+    }
+    .ft__row > * {
+      text-align: left;
+      vertical-align: baseline;
+      padding-block: 1rem;
+    }
+    .ft__term {
+      color: var(--color-stone);
+      font-weight: 600;
+      width: 12rem;
+      padding-right: 1.5rem;
+    }
+    .ft__value-text {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      line-height: 1.4;
+    }
+    .ft__note {
+      display: block;
+      margin-top: 0.3rem;
+      font-size: var(--text-small);
+      line-height: var(--text-small--line-height);
+      color: var(--color-stone);
+      max-width: 48ch;
+    }
+    .ft__src {
+      width: 5rem;
+      white-space: nowrap;
+      padding-left: 1.5rem;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--color-stone);
+      text-align: right;
+    }
+    .ft__src-link,
+    .ft__sources a {
+      color: var(--color-ink);
+      text-decoration: underline;
+      text-decoration-color: var(--color-line);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 240ms var(--ease-quiet);
+    }
+    .ft__src-link {
+      display: inline-grid;
+      place-items: center;
+      min-width: 24px;
+      min-height: 24px;
+      margin-left: 0.25rem;
+      font-style: italic;
+    }
+    .ft__mark {
+      margin-right: 0.4rem;
+      font-style: italic;
+      color: var(--color-stone);
+    }
+    .ft__src-link:hover,
+    .ft__sources a:hover {
+      text-decoration-color: var(--color-royal);
+    }
+    /* Stack each row below 768 px: term above value, source under it. */
+    @media (max-width: 767.98px) {
+      .ft__table,
+      .ft__table tbody,
+      .ft__row,
+      .ft__row > * {
+        display: block;
+        width: auto;
+      }
+      .ft__row {
+        padding-block: 1rem;
+      }
+      .ft__row > * {
+        padding: 0;
+        text-align: left;
+      }
+      .ft__value {
+        margin-top: 0.35rem;
+      }
+      .ft__src {
+        margin-top: 0.5rem;
+      }
+    }
+
+    .ft__foot {
+      margin-top: 0.75rem;
+    }
+    .ft__double {
+      display: block;
+      height: 4px;
+      border-top: 1px solid var(--color-ink);
+      border-bottom: 1px solid var(--color-ink);
+    }
+    .ft__source-note {
+      margin-top: 1.25rem;
+      font-size: var(--text-small);
+      line-height: var(--text-small--line-height);
+      color: var(--color-stone);
+      max-width: 60ch;
+    }
+    .ft__sources {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem 1.5rem;
+      margin-top: 1rem;
+      font-size: var(--text-small);
+    }
+    .ft__sources .eyebrow {
+      color: var(--color-stone);
+    }
+    .ft__sources a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+    }
+  }
+</style>

@@ -78,6 +78,11 @@ const RULES = [
     re: /\b(?:in\s+)?partnership\s+with\s+(?:SIB|Standard\s+Investment\s+Bank)\b|\bSIB\s+(?:partner|agent)\b|\bpart\s+of\s+(?:SIB|Standard\s+Investment\s+Bank)\b/i,
     why: 'The SIB agreement expressly creates no partnership, agency or employment (clause 13).',
   },
+  {
+    id: 'sib-marketing',
+    re: /\babove[\s-]+average\s+(?:market\s+)?returns?\b|\bsafeguard(?:s|ing)?\s+(?:your\s+|their\s+|client\s+)?investments?\b|\bhighly\s+liquid\b|\badjusts?\s+for\s+(?:KES\s+)?(?:depreciation|inflation)\b/i,
+    why: 'SIB marketing claims; Savantho may not repeat them (agreement clause 13.4).',
+  },
 ];
 
 async function* walk(dir) {

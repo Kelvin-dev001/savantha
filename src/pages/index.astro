@@ -1,11 +1,13 @@
 ---
 /**
- * Homepage. Read top to bottom like a statement: the hero, seven numbered sections on
- * ivory and paper, and a closing call to action on ink that runs into the footer.
+ * Homepage. Read top to bottom like a statement: the hero, the credentials band, seven
+ * numbered sections on ivory and paper, and a closing call to action on ink that runs into
+ * the footer.
  * Ink sections: the hero and the closing band (the brief allows two).
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HomeHero from '@/components/sections/HomeHero.astro';
+import HomeCredentials from '@/components/sections/HomeCredentials.astro';
 import HomeAudiences from '@/components/sections/HomeAudiences.astro';
 import HomePillars from '@/components/sections/HomePillars.astro';
 import HomeProcess from '@/components/sections/HomeProcess.astro';
@@ -21,6 +23,7 @@ const home = (await getEntry('home', 'home'))!.data;
 
 <BaseLayout title={home.seoTitle} description={home.seoDescription} overlayHeader headerTone="dark">
   <HomeHero />
+  <HomeCredentials />
   <HomeAudiences />
   <HomePillars />
   <HomeProcess />
