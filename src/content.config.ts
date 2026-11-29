@@ -385,7 +385,7 @@ const about = defineCollection({
       items: z
         .array(z.object({ title: z.string(), detail: z.string() }))
         .min(3)
-        .max(6),
+        .max(7),
       total: z.object({ label, text: z.string() }),
     }),
   }),
@@ -579,6 +579,8 @@ const pages = defineCollection({
         guidesHeading: label,
         guidesNote: z.string(),
         companyHeading: label,
+        /** Line under Company: "<legal name>: <label> <registration>, <incorporated> <date>." */
+        registration: z.object({ label, incorporated: label }),
         contactHeading: label,
         contactLabels: z.object({
           whatsapp: label,

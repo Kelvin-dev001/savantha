@@ -1,13 +1,13 @@
 ---
 title: Terms of use
 summary: The terms for using this website. Engagements themselves are governed by a written engagement letter.
-updated: 2026-11-25
+updated: 2026-11-29
 reviewedBy: '[[ADVOCATE NAME]]'
 ---
 
 ## About these terms
 
-These terms apply to your use of savantho.net, run by Savantho Consultancy Limited, company number [[COMPANY REG. NO.]], at [[OFFICE ADDRESS]]. By using the website you accept them. If you do not accept them, please do not use the website.
+These terms apply to your use of savantho.net, run by Savantho Consultancy Limited, company number PVT-QQ1ORKDE, of P.O. Box 23–80201, Malindi, Kenya. By using the website you accept them. If you do not accept them, please do not use the website.
 
 ## Information, not advice
 

@@ -17,9 +17,14 @@ export interface SiteConfig {
   phone: { display: string; e164: string };
   whatsapp: string;
   email: string;
+  /** Postal address (a P.O. box). Never presented as a street address. */
   address: { lines: string[]; city: string; country: string };
+  /** Physical registered office, kept apart from the postal address. */
+  registeredOffice: string;
   hours: { days: string; time: string }[];
   registration: string;
+  /** Date of incorporation, ISO 8601. */
+  incorporated: string;
   socials: Partial<Record<SocialKey, string>>;
   values: string[];
   themeColor: string;
@@ -38,12 +43,15 @@ export const site: SiteConfig = {
   phone: { display: '+254 735 093269', e164: '+254735093269' },
   whatsapp: '254735093269',
   email: 'info@savantho.net',
-  address: { lines: ['[[OFFICE ADDRESS]]'], city: '[[CITY]]', country: 'Kenya' },
+  // Registration, incorporation and postal address confirmed by the client, 2026-11-29.
+  address: { lines: ['P.O. Box 23–80201'], city: 'Malindi', country: 'Kenya' },
+  registeredOffice: '[[REGISTERED OFFICE]]',
   hours: [
     { days: 'Monday – Friday', time: '[[08:30 – 17:30]]' },
     { days: 'Saturday', time: '[[By appointment]]' },
   ],
-  registration: '[[COMPANY REG. NO.]]',
+  registration: 'PVT-QQ1ORKDE',
+  incorporated: '2026-06-09',
   // Render only the networks that are set. Empty until supplied.
   socials: {},
   values: ['Integrity', 'Resilience', 'Innovation', 'Legacy'],

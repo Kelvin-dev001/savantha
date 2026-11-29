@@ -124,7 +124,18 @@ test('JSON-LD: one site graph everywhere, plus the right nodes per page type', (
     const org = nodes.find((n) => [n['@type']].flat().includes('Organization'))!;
     expect(org.areaServed).toEqual({ '@type': 'Country', name: 'Kenya' });
     expect(org.contactPoint).toBeTruthy();
-    expect(org).not.toHaveProperty('address.streetAddress'); // still a placeholder
+    // The P.O. box is published as a box, never as a street address (registered office is
+    // still a placeholder); registration and incorporation are confirmed facts.
+    expect(org.address).toEqual({
+      '@type': 'PostalAddress',
+      postOfficeBoxNumber: '23',
+      postalCode: '80201',
+      addressLocality: 'Malindi',
+      addressCountry: 'KE',
+    });
+    expect(org.identifier).toMatchObject({ value: 'PVT-QQ1ORKDE' });
+    expect(org.foundingDate).toBe('2026-06-09');
+    expect(org).not.toHaveProperty('openingHoursSpecification');
 
     if (/^\/services\/[a-z-]+\/$/.test(route)) {
       expect(t, route).toEqual(expect.arrayContaining(['Service', 'BreadcrumbList']));
@@ -179,6 +190,11 @@ test('robots.txt, llms.txt, manifest and favicons', () => {
   ])
     expect(llms).toContain(`${SITE}/services/${slug}/`);
   expect(llms).toContain('not licensed by the Capital Markets Authority');
+  expect(llms).toContain(
+    'appointed Independent Financial Advisor for Standard Investment Bank Limited',
+  );
+  expect(llms).toContain('Mansa-X is the only investment product Savantho introduces');
+  expect(llms).toContain('PVT-QQ1ORKDE, incorporated in Kenya on 9 June 2026');
   expect(llms).toContain('info@savantho.net');
   expect(llms).not.toMatch(/\[\[/);
   for (const { route } of all.filter((p) => noindex(p.html)))

@@ -54,7 +54,9 @@ deliverables:
     detail: Agreed dates to check progress against the plan and adjust it.
 boundaries:
   - We do not hold, manage or invest your money.
-  - We do not recommend specific shares, bonds, funds or other securities.
+  - >-
+    Apart from the Mansa-X Special Fund, which we are appointed to introduce, we do not
+    recommend specific shares, bonds, funds or other securities.
   - >-
     Where you need regulated investment advice, we refer you to a CMA-licensed adviser and
     say so in writing.
@@ -101,10 +103,10 @@ faqs:
       habits decide what comes later.
   - q: Will you tell me which investments to buy?
     a: >-
-      No. Savantho is not licensed by the Capital Markets Authority, so we do not recommend
-      specific securities or funds. We help you understand the types of options available,
-      what they cost and what could go wrong. Where you need regulated investment advice, we
-      refer you to a CMA-licensed adviser.
+      Only one, and we say so. We are appointed to introduce the Mansa-X Special Fund, and
+      are paid a commission if you invest in it. Beyond that we do not recommend specific
+      securities or funds: we help you understand the options, what they cost and what could
+      go wrong, and refer you to a CMA-licensed adviser where needed.
   - q: What will you need from me?
     a: >-
       Recent payslips or business income figures, bank and mobile money statements, loan

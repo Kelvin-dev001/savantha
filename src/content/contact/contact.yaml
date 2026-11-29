@@ -26,9 +26,9 @@ ways:
   call: Call
   email: Email
   hours: Office hours
-  office: Office
+  office: Postal address
   mapCaption: Office location map
-  mapAlt: Map showing the Savantho office, [[OFFICE ADDRESS]]
+  mapAlt: Map showing the Savantho office, [[REGISTERED OFFICE]]
 
 form:
   label: Or write to us

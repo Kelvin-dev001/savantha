@@ -59,7 +59,13 @@ export const pageTitle = (title: string) =>
 export function organizationGraph(services: { title: string; href: string }[]): JsonLdNode[] {
   const sameAs = Object.values(site.socials).filter((v): v is string => Boolean(real(v)));
   const locality = real(site.address.city);
-  const street = site.address.lines.map(real).filter(Boolean).join(', ') || undefined;
+  // site.address is a postal address: "P.O. Box 23–80201" is box 23, postcode 80201. It is
+  // never published as a street address; that comes from `registeredOffice` once confirmed.
+  const box = site.address.lines
+    .map((l) => /^P\.?\s?O\.?\s+Box\s+(\d+)\s*[–-]\s*(\d{5})$/i.exec(l.trim()))
+    .find(Boolean);
+  const street = real(site.registeredOffice);
+  const foundingDate = real(site.incorporated);
 
   const organization = clean({
     '@type': ['Organization', 'ProfessionalService'],
@@ -84,9 +90,12 @@ export function organizationGraph(services: { title: string; href: string }[]): 
     address: clean({
       '@type': 'PostalAddress',
       streetAddress: street,
+      postOfficeBoxNumber: box?.[1],
+      postalCode: box?.[2],
       addressLocality: locality,
       addressCountry: 'KE',
     }),
+    foundingDate,
     areaServed: { '@type': 'Country', name: 'Kenya' },
     contactPoint: [
       {

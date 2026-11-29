@@ -169,12 +169,21 @@ seo:
         guidance, and real estate due diligence and structuring. Trade: trade finance
         consultancy for importers and exporters. Build: financial literacy training and project
         monitoring and evaluation for organisations.
+      - >-
+        Savantho is an appointed Independent Financial Advisor for Standard Investment Bank
+        Limited, introducing clients to the Mansa-X Special Fund, which is managed by Standard
+        Investments Trust Funds and licensed and regulated by the CMA. Mansa-X is the only
+        investment product Savantho introduces, and Standard Investment Bank pays Savantho a
+        commission on amounts invested through it.
     servicesHeading: Services
     guidesHeading: Guides
     guidesNote: >-
       Plain-language guides are being reviewed before publication. Until then, the guides index
       lists what is in preparation.
     companyHeading: Company
+    registration:
+      label: company registration number
+      incorporated: incorporated in Kenya on
     contactHeading: Contact
     contactLabels:
       whatsapp: WhatsApp (preferred)
@@ -188,7 +197,9 @@ seo:
         Savantho is not licensed by the Capital Markets Authority (CMA). It provides financial
         consultancy and education, not regulated investment advice.
       - Savantho does not manage client funds or hold client money.
-      - Savantho does not recommend specific securities.
+      - >-
+        Apart from the Mansa-X Special Fund, which it is appointed to introduce, Savantho does
+        not recommend specific securities.
       - >-
         Real estate work is due diligence, structuring and buyer guidance. Savantho is not an
         estate agent and does not sell property.

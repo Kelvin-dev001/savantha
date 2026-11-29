@@ -73,6 +73,11 @@ const RULES = [
     re: /\b(?:returns?|yields?|profits?|gains?)\s+of\s+(?:up\s+to\s+|over\s+|around\s+)?(?:KES|KSh|Ksh|USD|\$)?\s?\d/i,
     why: 'Return or performance figure.',
   },
+  {
+    id: 'sib-partnership',
+    re: /\b(?:in\s+)?partnership\s+with\s+(?:SIB|Standard\s+Investment\s+Bank)\b|\bSIB\s+(?:partner|agent)\b|\bpart\s+of\s+(?:SIB|Standard\s+Investment\s+Bank)\b/i,
+    why: 'The SIB agreement expressly creates no partnership, agency or employment (clause 13).',
+  },
 ];
 
 async function* walk(dir) {

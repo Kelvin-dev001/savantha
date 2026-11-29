@@ -1,6 +1,7 @@
 ---
 # Compliance-sensitive copy: guidance and education. We explain structures and screening;
-# we do not recommend specific products or issue Shariah rulings.
+# apart from the one fund we are appointed to introduce (Mansa-X), we do not recommend
+# specific products, and we never issue Shariah rulings.
 title: Shariah-Compliant Finance Guidance
 shortTitle: Shariah-compliant finance
 pillar: grow
@@ -86,7 +87,9 @@ deliverables:
       Points to take forward with your advocate on wills and Islamic inheritance (faraid).
 boundaries:
   - We do not issue fatwas or Shariah rulings; we explain how structures are screened.
-  - We do not sell, or recommend specific, financial products or securities.
+  - >-
+    Apart from the Mansa-X Special Fund, which we are appointed to introduce, we do not sell or
+    recommend specific financial products or securities.
   - We do not hold, manage or invest your money.
 process:
   - step: Listen
@@ -143,10 +146,10 @@ faqs:
       and we can prepare a note for them.
   - q: Do you recommend specific Islamic banks or funds?
     a: >-
-      No. We are not licensed by the Capital Markets Authority and we do not recommend specific
-      products or securities. We explain the structures available, compare their terms, costs
-      and risks, and help you prepare the right questions. The choice of provider stays
-      entirely yours.
+      We name one fund. We are appointed to introduce the Mansa-X Special Fund, and Standard
+      Investment Bank pays us a commission if you invest through us. Beyond it, we do not
+      recommend specific banks, products or securities. We explain the structures available,
+      compare their terms, costs and risks, and help you prepare the right questions.
   - q: Can you help us plan an estate under Islamic inheritance rules?
     a: >-
       Yes, alongside your advocate. We help you understand how faraid allocates shares, what

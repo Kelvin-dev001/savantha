@@ -2,7 +2,7 @@
 
 Every placeholder on the site is listed here. Text placeholders use `[[SQUARE BRACKETS]]`; elements carry `data-placeholder="true"` and show a dashed outline while `PUBLIC_SHOW_PLACEHOLDERS=true`.
 
-Last updated: 2026-11-25 (Phase 8, final for the redesign)
+Last updated: 2026-11-29 (Phase 9.1: registration facts confirmed; commission disclosed)
 
 ## Identity and registration
 
@@ -10,8 +10,7 @@ Last updated: 2026-11-25 (Phase 8, final for the redesign)
 |---|---|---|
 | Monogram (star + italic "S") | `src/components/ui/Monogram.astro`, `public/brand/monogram.svg`, `public/favicon.svg`; also inside the homepage hero seal (`src/components/ui/Seal.astro`). The favicon set (`favicon.ico`, `apple-touch-icon.png`, `icon-192/512/maskable.png`) and every OG card are rasterised from `public/brand/monogram.svg` at build time, so replacing that file updates them all. Keep letterforms outlined (paths, not `<text>`) so it renders without fonts | Final monogram as vector SVG (single colour and full colour). It must read at 200 px with a fine (≈ 1 px) stroke as well as at 30 px |
 | Full logo lockup | `public/brand/logo-full.svg` | Final full logo as vector SVG |
-| `[[COMPANY REG. NO.]]` | `src/config/site.ts` → `registration` (footer, styleguide, About register, privacy notice, terms) | Registrar of Companies registration number |
-| `[[OFFICE ADDRESS]]`, `[[CITY]]` | `src/config/site.ts` → `address` (footer, Contact, About register); privacy notice and terms; Contact map alt text (`contact.yaml` → `ways.mapAlt`) | Office street address, building and city |
+| `[[REGISTERED OFFICE]]` | `src/config/site.ts` → `registeredOffice` (styleguide sample; Contact map alt text, `contact.yaml` → `ways.mapAlt`). Kept out of the About register, the footer and structured data until confirmed. Registration (PVT-QQ1ORKDE), incorporation (9 June 2026) and the postal address (P.O. Box 23–80201, Malindi) were confirmed on 2026-11-29 and are filled | Physical registered office (street, building, town). The certificate of incorporation does not carry one |
 | `[[08:30 – 17:30]]`, `[[By appointment]]` | `src/config/site.ts` → `hours` (footer, Contact) | Confirmed office hours |
 | Phone / WhatsApp `+254 735 093269` | `src/config/site.ts` | **Confirm** this number is correct and on WhatsApp Business |
 | Email `info@savantho.net` | `src/config/site.ts` | **Confirm** the inbox is monitored |
@@ -102,8 +101,9 @@ About copy: `src/content/about/about.yaml`. Contact page and enquiry form: `src/
 |---|---|---|
 | Founder portrait | `/about` section 01 (generated SVG placeholder, 4:5) | Photograph, warm desaturated grade, ≥ 1600 px tall |
 | `[[ODPC REGISTRATION NO.]]` | `about.yaml` → `record` (Data protection row); `privacy.md` → "Who we are" | Registration number with the Office of the Data Protection Commissioner, or confirm Savantho is below the registration threshold (then remove both lines) |
-| `[[PROFESSIONAL QUALIFICATIONS AND MEMBERSHIPS]]` | `about.yaml` → `record` (Qualifications row) | Qualifications and professional memberships Savantho can cite |
-| Fee principles | `about.yaml` → `fees` | **Confirm every line**, especially "You pay us, and only us" (no commissions from banks, insurers, developers or product providers) and "Referrals are disclosed" |
+| `[[CISI CERTIFICATE HOLDER]]` | `about.yaml` → `record` (Qualifications row: "CISI Level 2 … held by") | Name of the individual the CISI Level 2 certificate is held in (the client confirmed on 2026-11-29 that the certificate is held) |
+| Fee principles | `about.yaml` → `fees`; `disclaimer-details.md` → "How we are paid" | **Advocate sign-off** on the Phase 9.1 commission disclosure (Standard Investment Bank pays commission on Mansa-X investments; conflict handling; Mansa-X is the only product introduced) and on "Referrals are disclosed". Never state the commission rate (SIB agreement, clause 8) |
+| SIB and Mansa-X marks | Nowhere yet (text only) | SIB’s **written** approval before any SIB or Mansa-X logo, wordmark or other brand asset is used (clause 13.5) |
 | Values in practice | `about.yaml` → `values` | Confirm Savantho can stand behind each "In practice" line |
 | Office map | `/contact`, "The quickest way" column (generated SVG placeholder, 8:5) | Office address, then a static map image or an embed decision (an embed would need a privacy-notice line and CSP entry) |
 | WhatsApp language and hours line | `contact.yaml` → `ways.whatsapp.body` | Confirm "Write in English or Kiswahili, at any hour; we reply in working hours" |

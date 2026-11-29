@@ -74,39 +74,60 @@ record:
       from: legalName
     - term: Company registration
       from: registration
-    - term: Registered office
+      note: Incorporated in Kenya on 9 June 2026.
+    # The registered (street) office stays out of this table until the client confirms it:
+    # site.ts → registeredOffice.
+    - term: Postal address
       from: address
     - term: Regulatory position
       value: >-
-        Not licensed by the Capital Markets Authority. We do not manage client funds or
-        recommend specific securities. Where regulated investment advice is needed, we refer
-        you to a CMA-licensed adviser.
+        Appointed Independent Financial Advisor for Standard Investment Bank Limited,
+        introducing clients to the Mansa-X Special Fund. Savantho Consultancy Limited is not
+        itself licensed by the Capital Markets Authority, does not manage or hold client funds,
+        and makes no promises about investment outcomes. The Mansa-X Special Funds are managed
+        by Standard Investments Trust Funds and are licensed and regulated by the Capital
+        Markets Authority.
       link: { label: Read the disclaimer, href: /disclaimer }
     - term: Data protection
       value: '[[ODPC REGISTRATION NO., if registered as a data controller]]'
       link: { label: Read the privacy notice, href: /privacy }
     - term: Qualifications
-      value: '[[PROFESSIONAL QUALIFICATIONS AND MEMBERSHIPS]]'
+      value: >-
+        CISI Level 2 (Chartered Institute for Securities and Investment), held by
+        [[CISI CERTIFICATE HOLDER]].
     - term: Shariah review
       from: shariahReviewer
       note: For Shariah-compliant finance guidance.
 
 fees:
   label: How we are paid
-  heading: You always know what you are paying for.
+  heading: You always know what you are paying for, and who is paying us.
   lead: >-
-    How a consultant is paid shapes what they suggest. So here is how we are paid, in full.
+    How a consultant is paid shapes what they suggest. So here is how we are paid, in full,
+    including the part most firms leave out.
   items:
     - title: The first conversation is free.
       detail: About twenty minutes, with no obligation. We tell you honestly whether we can help.
-    - title: Fees are quoted in writing, before work starts.
+    - title: Consultancy fees are quoted in writing, before work starts.
       detail: >-
         Your proposal states the fee, what it covers and what it does not. Nothing starts until
         you have agreed it.
-    - title: You pay us, and only us.
+    - title: Standard Investment Bank pays us a commission.
       detail: >-
-        We do not take commissions from banks, insurers, developers or product providers, so
-        nothing we suggest earns us more.
+        We are appointed to introduce clients to the Mansa-X Special Fund. If you invest through
+        us, Standard Investment Bank pays us a commission based on the amount you invest. You
+        will know this before you commit, and we will set out the fund’s own charges in writing
+        so you can see what investing costs you overall.
+    - title: That is a conflict, and this is how we handle it.
+      detail: >-
+        Being paid by a provider could tempt any adviser to push its product. Our answer is to
+        say plainly when it is not a fit, to write down why we think it suits you, and to set
+        out the alternatives, including doing nothing, in the same document.
+    - title: It is the only investment product we introduce.
+      detail: >-
+        Mansa-X is currently the only one we are appointed to introduce, and we would rather say
+        so than imply we survey the whole market. For decisions outside it we help you think,
+        and point you to a licensed adviser where the decision needs one.
     - title: Changes in scope are agreed first.
       detail: If the work grows, we tell you in writing what it adds and what it costs. You decide.
     - title: Referrals are disclosed.
@@ -115,4 +136,4 @@ fees:
         whether we receive anything for it.
   total:
     label: In short
-    text: No surprises on the invoice.
+    text: Nothing we earn is a surprise to you.

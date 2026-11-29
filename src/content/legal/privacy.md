@@ -1,13 +1,13 @@
 ---
 title: Privacy notice
 summary: What we collect when you contact us, why, how long we keep it, and your rights under the Kenya Data Protection Act, 2019.
-updated: 2026-11-25
+updated: 2026-11-29
 reviewedBy: '[[ADVOCATE NAME]]'
 ---
 
 ## Who we are
 
-Savantho Consultancy Limited ("Savantho", "we") is the data controller for the personal data described in this notice. We are a financial consultancy registered in Kenya, company number [[COMPANY REG. NO.]], at [[OFFICE ADDRESS]]. Our registration with the Office of the Data Protection Commissioner is [[ODPC REGISTRATION NO., if registered]].
+Savantho Consultancy Limited ("Savantho", "we") is the data controller for the personal data described in this notice. We are a financial consultancy registered in Kenya, company number PVT-QQ1ORKDE, of P.O. Box 23–80201, Malindi, Kenya. Our registration with the Office of the Data Protection Commissioner is [[ODPC REGISTRATION NO., if registered]].
 
 For anything about your personal data, write to info@savantho.net with "Data protection" in the subject line.
 

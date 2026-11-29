@@ -216,8 +216,48 @@ test('about: letterhead lockup, register and fee principles', async ({ page }) =
   await page.goto('/about');
   await expect(page.locator('.letterhead__logo')).toBeVisible();
   await expect(page.locator('.rec__row')).toHaveCount(7);
-  await expect(page.locator('.fees__item')).toHaveCount(5);
+  await expect(page.locator('.fees__item')).toHaveCount(7);
   await expect(page.locator('.next')).toHaveCount(1);
+});
+
+// Compliance (Phase 9.1): Standard Investment Bank pays Savantho commission. The About page
+// once said the opposite; that sentence must never come back, anywhere on the site.
+test('about: provider commission is disclosed, the old "no commissions" claim is gone', async ({
+  page,
+}) => {
+  await page.goto('/about');
+  const fees = page.locator('.fees');
+  await expect(fees).toContainText('Standard Investment Bank pays us a commission.');
+  await expect(fees).toContainText('That is a conflict, and this is how we handle it.');
+  await expect(fees).toContainText('It is the only investment product we introduce.');
+
+  const record = page.locator('.rec');
+  await expect(record).toContainText(
+    'Appointed Independent Financial Advisor for Standard Investment Bank Limited',
+  );
+  await expect(record).toContainText('PVT-QQ1ORKDE');
+  await expect(record).toContainText('Incorporated in Kenya on 9 June 2026.');
+  await expect(record).toContainText('P.O. Box 23–80201, Malindi, Kenya');
+  await expect(record.locator('dt', { hasText: 'Registered office' })).toHaveCount(0);
+
+  for (const route of ['/about', '/disclaimer', '/']) {
+    await page.goto(route);
+    const text = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+    expect(text, route).not.toMatch(/we do not take commissions/i);
+    expect(text, route).not.toMatch(/you pay us, and only us/i);
+  }
+});
+
+test('disclaimer: appointment, commission and attribution of the fund', async ({ page }) => {
+  await page.goto('/disclaimer');
+  const body = page.locator('main');
+  await expect(body).toContainText(
+    'appointed Independent Financial Advisor for Standard Investment Bank Limited',
+  );
+  await expect(body).toContainText('Standard Investment Bank pays us a commission');
+  await expect(body).toContainText('managed by Standard Investments Trust Funds');
+  await expect(body).toContainText('not licensed by the Capital Markets Authority');
+  await expect(body.locator('h2', { hasText: 'How we are paid' })).toHaveCount(1);
 });
 
 test('404 is designed, links home and passes axe', async ({ page }) => {

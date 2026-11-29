@@ -13,6 +13,14 @@ import { getHub, getPillars, getServices } from '@/lib/services';
 import { legalRoutes } from '@/lib/legal';
 
 const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim();
+/** "2026-06-09" → "9 June 2026". */
+const longDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
 
 export const GET: APIRoute = async () => {
   const [pagesEntry, aboutEntry, contactEntry, hub, pillars, services, { insights }] =
@@ -71,6 +79,11 @@ export const GET: APIRoute = async () => {
     `- [${about.seoTitle}](${url('/about')}): ${oneLine(about.seoDescription)}`,
     `- [${pages.faq.seoTitle}](${url('/faq')}): ${oneLine(pages.faq.seoDescription)}`,
     `- [${contact.seoTitle}](${url('/contact')}): ${oneLine(contact.seoDescription)}`,
+    ...(isPlaceholder(site.registration)
+      ? []
+      : [
+          `- ${site.legalName}: ${t.registration.label} ${site.registration}, ${t.registration.incorporated} ${longDate(site.incorporated)}.`,
+        ]),
     '',
     `## ${t.contactHeading}`,
     '',
