@@ -4,7 +4,6 @@ import { site, type SocialKey } from '@/config/site';
 import { companyLinks, legalLinks, ui } from '@/config/navigation';
 import { getPillars } from '@/lib/services';
 import { whatsappLink, telLink, mailLink } from '@/lib/contact';
-import Monogram from '@/components/ui/Monogram.astro';
 import Lattice from '@/components/ui/Lattice.astro';
 import Ph from '@/components/ui/Ph.astro';
 
@@ -35,10 +34,22 @@ const ph = (v: string) => /\[\[.+?\]\]/.test(v);
   <div class="shell pt-[clamp(4.5rem,3rem+5vw,8rem)] pb-[calc(56px+3.5rem)] lg:pb-10">
     <div class="grid-12 gap-y-14">
       <div class="col-span-12 lg:col-span-5">
-        <a href="/" class="inline-flex items-center gap-3">
-          <Monogram size={40} tone="gold" />
-          <span class="footer-word">{site.shortName}</span>
-          <span class="sr-only">{ui.homeLinkSuffix}</span>
+        {/*
+          The client's full lockup, raster with a baked navy ground, so it only ever sits on
+          ink (docs/BRAND-ASSETS.md). Edges feathered into the footer's ink; lazy, below the
+          fold on every page. Regenerate with `npm run logo:raster`.
+        */}
+        <a href="/" class="footer-logo">
+          <img
+            src="/brand/logo-full-ink-400.webp"
+            srcset="/brand/logo-full-ink-400.webp 400w, /brand/logo-full-ink-800.webp 800w"
+            sizes="(min-width: 640px) 360px, 80vw"
+            width="400"
+            height="110"
+            alt={`${site.legalName}, home`}
+            loading="lazy"
+            decoding="async"
+          />
         </a>
         <p class="display text-d2 mt-10 max-w-[14ch]">{site.tagline}</p>
         <p class="text-muted mt-6 max-w-[42ch]">{site.positioning}</p>
@@ -184,12 +195,19 @@ const ph = (v: string) => /\[\[.+?\]\]/.test(v);
 <style>
   /* Layered so Tailwind utilities on the same element still win. */
   @layer components {
-    .footer-word {
-      text-transform: uppercase;
-      font-family: var(--font-display);
-      font-weight: 480;
-      font-size: 1.125rem;
-      letter-spacing: 0.28em;
+    .footer-logo {
+      display: inline-block;
+      width: min(360px, 80vw);
+    }
+    .footer-logo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      /* Feather the baked navy rectangle into the footer's ink (it is a shade darker). */
+      mask-image:
+        linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+        linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+      mask-composite: intersect;
     }
     .footer-head {
       color: var(--color-gold-soft);

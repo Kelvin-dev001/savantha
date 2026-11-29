@@ -48,24 +48,19 @@ const home = (await getEntry('home', 'home'))!.data;
         </span>
       </Fragment>
       <Fragment slot="aside">
-        <div class="letterhead">
+        {/* Ink panel: the client's raster lockup has a baked navy ground (BRAND-ASSETS.md). */}
+        <div class="letterhead surface-ink">
           <img
-            src="/brand/logo-full.svg"
+            src="/brand/logo-full-ink-800.webp"
+            srcset="/brand/logo-full-ink-400.webp 400w, /brand/logo-full-ink-800.webp 800w"
+            sizes="(min-width: 1024px) 352px, 80vw"
             alt={a.hero.logoAlt}
-            width="480"
-            height="120"
+            width="800"
+            height="220"
             class="letterhead__logo"
-            data-placeholder="true"
+            decoding="async"
           />
           <p class="letterhead__tagline">{site.tagline}</p>
-          <p class="letterhead__values eyebrow">
-            {site.values.map((v, i) => (
-              <>
-                {i > 0 && <span aria-hidden="true"> · </span>}
-                <span>{v}</span>
-              </>
-            ))}
-          </p>
         </div>
       </Fragment>
       <Fragment slot="foot">
@@ -98,16 +93,22 @@ const home = (await getEntry('home', 'home'))!.data;
       mask-image: radial-gradient(ellipse 80% 80% at 100% 20%, #000 0%, transparent 75%);
     }
     .letterhead {
-      padding-block: 1.75rem;
-      border-top: 1px solid var(--color-ink);
-      border-bottom: 1px solid var(--color-line);
-      background: color-mix(in srgb, var(--color-ivory) 82%, transparent);
+      padding: 1.75rem clamp(1.25rem, 1rem + 1vw, 2rem);
+      border-top: 1px solid var(--color-gold);
+      border-radius: var(--radius-xs);
+      background: var(--color-ink);
+      color: var(--color-ivory);
     }
     .letterhead__logo {
       display: block;
       width: 100%;
       max-width: 22rem;
       height: auto;
+      /* Feather the baked navy rectangle into the panel's ink (it is a shade darker). */
+      mask-image:
+        linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+        linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+      mask-composite: intersect;
     }
     .letterhead__tagline {
       margin-top: 1.5rem;
@@ -116,10 +117,6 @@ const home = (await getEntry('home', 'home'))!.data;
       line-height: var(--text-d4--line-height);
       font-style: italic;
       font-weight: 340;
-    }
-    .letterhead__values {
-      margin-top: 0.75rem;
-      color: var(--color-stone);
     }
     @media (max-width: 1023.98px) {
       .about-head :global(.about-head__lattice) {

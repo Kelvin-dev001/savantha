@@ -19,7 +19,8 @@
     "shots": "node scripts/screenshot.mjs",
     "lint:links": "node scripts/check-links.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
-    "fonts:subset": "node scripts/subset-fonts.mjs"
+    "fonts:subset": "node scripts/subset-fonts.mjs",
+    "logo:raster": "node scripts/logo-raster.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.14",
