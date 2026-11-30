@@ -1,5 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import lockup from '@/assets/brand/logo-lockup.png';
 import { site, type SocialKey } from '@/config/site';
 import { companyLinks, legalLinks, ui } from '@/config/navigation';
 import { getPillars } from '@/lib/services';
@@ -35,17 +37,17 @@ const ph = (v: string) => /\[\[.+?\]\]/.test(v);
     <div class="grid-12 gap-y-14">
       <div class="col-span-12 lg:col-span-5">
         {/*
-          The client's full lockup, raster with a baked navy ground, so it only ever sits on
-          ink (docs/BRAND-ASSETS.md). Edges feathered into the footer's ink; lazy, below the
-          fold on every page. Regenerate with `npm run logo:raster`.
+          The client's lockup, tagline cropped off (it carries the "INNOVATIO N" defect).
+          Interim transparent raster cut-out (docs/BRAND-ASSETS.md); gold wordmark, so ink
+          grounds only. Lazy: below the fold on every page.
         */}
         <a href="/" class="footer-logo">
-          <img
-            src="/brand/logo-full-ink-400.webp"
-            srcset="/brand/logo-full-ink-400.webp 400w, /brand/logo-full-ink-800.webp 800w"
-            sizes="(min-width: 640px) 360px, 80vw"
-            width="400"
-            height="110"
+          <Picture
+            src={lockup}
+            formats={['avif', 'webp']}
+            width={330}
+            widths={[330, 660]}
+            sizes="(min-width: 480px) 330px, 80vw"
             alt={`${site.legalName}, home`}
             loading="lazy"
             decoding="async"
@@ -197,17 +199,12 @@ const ph = (v: string) => /\[\[.+?\]\]/.test(v);
   @layer components {
     .footer-logo {
       display: inline-block;
-      width: min(360px, 80vw);
+      width: min(330px, 80vw); /* 64 px tall at full width */
     }
-    .footer-logo img {
+    .footer-logo :global(img) {
       display: block;
       width: 100%;
       height: auto;
-      /* Feather the baked navy rectangle into the footer's ink (it is a shade darker). */
-      mask-image:
-        linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
-        linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-      mask-composite: intersect;
     }
     .footer-head {
       color: var(--color-gold-soft);

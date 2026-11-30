@@ -10,7 +10,9 @@ import { site } from '@/config/site';
 import { primaryNav, ui } from '@/config/navigation';
 import { getPillars } from '@/lib/services';
 import { mailLink, telLink, whatsappLink } from '@/lib/contact';
-import Monogram from '@/components/ui/Monogram.astro';
+import { Picture } from 'astro:assets';
+import monogram from '@/assets/brand/monogram.png';
+import monogramChip from '@/assets/brand/monogram-chip.png';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 
@@ -23,6 +25,7 @@ const { overlay = false, tone = 'light' } = Astro.props;
 const pillars = await getPillars();
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+const MARK_H = 36; // px; tested 34–40 (PHASE-9-0-LOGO.md)
 ---
 
 <header
@@ -35,7 +38,38 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 >
   <div class="shell flex h-[var(--header-h)] items-center justify-between gap-6">
     <a href="/" class="brand">
-      <Monogram size={30} />
+      {/*
+        The client's SVT mark (interim raster cut-outs, docs/BRAND-ASSETS.md). The bare gold
+        mark only over the ink hero; the ink chip on ivory, where gold alone fails contrast.
+        Both stacked, cross-faded on the existing header state. Decorative beside the name.
+      */}
+      <span class="brand__mark" aria-hidden="true">
+        {/* Only a header that starts transparent over ink ever shows the bare mark. */}
+        {overlay && tone === 'dark' && (
+          <span class="brand__img brand__img--bare">
+            <Picture
+              src={monogram}
+              formats={['avif', 'webp']}
+              height={MARK_H}
+              densities={[1, 2]}
+              alt=""
+              loading="eager"
+              decoding="async"
+            />
+          </span>
+        )}
+        <span class="brand__img brand__img--chip">
+          <Picture
+            src={monogramChip}
+            formats={['avif', 'webp']}
+            height={MARK_H}
+            densities={[1, 2]}
+            alt=""
+            loading="eager"
+            decoding="async"
+          />
+        </span>
+      </span>
       <span class="brand__word">{site.shortName}</span>
       <span class="sr-only">{ui.homeLinkSuffix}</span>
     </a>
@@ -258,6 +292,29 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
       align-items: center;
       gap: 0.75rem;
       min-height: 44px;
+    }
+    /* Both marks share one grid cell, so the swap never moves the wordmark. */
+    .brand__mark {
+      display: grid;
+      place-items: center start;
+    }
+    .brand__img {
+      grid-area: 1 / 1;
+      transition: opacity 360ms var(--ease-quiet);
+    }
+    .brand__img :global(img) {
+      display: block;
+      width: auto;
+      height: 36px;
+    }
+    .brand__img--bare {
+      opacity: 0;
+    }
+    .site-header[data-tone='dark'][data-scrolled='false'][data-open='none'] .brand__img--bare {
+      opacity: 1;
+    }
+    .site-header[data-tone='dark'][data-scrolled='false'][data-open='none'] .brand__img--chip {
+      opacity: 0;
     }
     .brand__word {
       text-transform: uppercase;

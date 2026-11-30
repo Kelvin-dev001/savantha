@@ -5,6 +5,8 @@
  * the company register, how we are paid, then "What happens next" and the closing CTA.
  */
 import { getEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import lockup from '@/assets/brand/logo-lockup.png';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import AboutFounder from '@/components/sections/AboutFounder.astro';
@@ -48,18 +50,19 @@ const home = (await getEntry('home', 'home'))!.data;
         </span>
       </Fragment>
       <Fragment slot="aside">
-        {/* Ink panel: the client's raster lockup has a baked navy ground (BRAND-ASSETS.md). */}
+        {/* Ink panel: the lockup's wordmark is gold, so it never sits on ivory (BRAND-ASSETS.md). */}
         <div class="letterhead surface-ink">
-          <img
-            src="/brand/logo-full-ink-800.webp"
-            srcset="/brand/logo-full-ink-400.webp 400w, /brand/logo-full-ink-800.webp 800w"
-            sizes="(min-width: 1024px) 352px, 80vw"
-            alt={a.hero.logoAlt}
-            width="800"
-            height="220"
-            class="letterhead__logo"
-            decoding="async"
-          />
+          <span class="letterhead__logo">
+            <Picture
+              src={lockup}
+              formats={['avif', 'webp']}
+              width={352}
+              widths={[352, 704]}
+              sizes="(min-width: 480px) 352px, 80vw"
+              alt={a.hero.logoAlt}
+              decoding="async"
+            />
+          </span>
           <p class="letterhead__tagline">{site.tagline}</p>
         </div>
       </Fragment>
@@ -101,14 +104,12 @@ const home = (await getEntry('home', 'home'))!.data;
     }
     .letterhead__logo {
       display: block;
-      width: 100%;
       max-width: 22rem;
+    }
+    .letterhead__logo :global(img) {
+      display: block;
+      width: 100%;
       height: auto;
-      /* Feather the baked navy rectangle into the panel's ink (it is a shade darker). */
-      mask-image:
-        linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
-        linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-      mask-composite: intersect;
     }
     .letterhead__tagline {
       margin-top: 1.5rem;
