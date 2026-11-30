@@ -16,7 +16,7 @@ import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/ui/Breadcrumb.astro';
-import PlaceholderImage from '@/components/ui/PlaceholderImage.astro';
+import Cover from '@/components/ui/Cover.astro';
 import DisclaimerNote from '@/components/ui/DisclaimerNote.astro';
 import SectionLabel from '@/components/ui/SectionLabel.astro';
 import ServiceRow from '@/components/ui/ServiceRow.astro';
@@ -154,10 +154,12 @@ const articleLd = clean({
       {a.draft && <p class="ahead__draft">{t.draftNote}</p>}
     </header>
 
-    <figure class="acover shell">
+    {/* A photograph shows whole, at its own ratio, beside the reading column; the placeholder keeps the 2:1 band. */}
+    <figure class:list={['acover shell', d.cover.image && 'acover--photo']}>
       <div class="acover__frame">
-        <PlaceholderImage width={1600} height={800} caption={d.cover.caption} alt={d.cover.alt} />
+        <Cover cover={d.cover} width={1600} height={800} sizes="(min-width: 1024px) 60vw, 100vw" />
       </div>
+      {d.cover.image && <figcaption class="acover__caption eyebrow">{d.cover.caption}</figcaption>}
     </figure>
 
     <div class="adoc shell">
@@ -356,6 +358,20 @@ const articleLd = clean({
     .acover__frame {
       overflow: hidden;
       border-radius: var(--radius-xs);
+    }
+    .acover__caption {
+      margin-top: 0.875rem;
+      color: var(--color-stone);
+    }
+    @media (min-width: 1024px) {
+      .acover--photo {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        column-gap: var(--gap-x);
+      }
+      .acover--photo > * {
+        grid-column: 4 / span 8; /* the reading column */
+      }
     }
 
     /* ---------- document ---------- */

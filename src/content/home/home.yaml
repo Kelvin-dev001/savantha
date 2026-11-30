@@ -138,9 +138,14 @@ process:
 # DRAFT statement for review (14 words at most). Alternatives in docs/OPEN_QUESTIONS.md.
 photo:
   statement: Wealth is built slowly, in the open, by people who read the terms.
-  place: '[[PLACE, e.g. MOMBASA OLD TOWN]]'
-  alt: '[[ALT TEXT, e.g. A carved Swahili door in Mombasa Old Town, its frame worn smooth]]'
-  placeholderCaption: Carved Swahili door, duotone
+  place: Mombasa Old Town
+  # Decorative: the statement carries the meaning, so the photograph is not described.
+  alt: ''
+  placeholderCaption: Mombasa Old Town waterfront, duotone
+  # Interim (1820 px wide); replace with the 2800 px shoot (docs/BRAND-ASSETS.md §4).
+  image: ../../assets/photography/mombasa-old-town.jpg
+  # Centre of the 4:5 mobile crop: keeps the dhow and the Old Town front.
+  focus: 45% 50%
 
 # 04 — Why Savantho. The four values as ledger rows, one line of proof each.
 values:

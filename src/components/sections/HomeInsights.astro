@@ -10,7 +10,7 @@
 import { getEntry } from 'astro:content';
 import SectionLabel from '@/components/ui/SectionLabel.astro';
 import Button from '@/components/ui/Button.astro';
-import PlaceholderImage from '@/components/ui/PlaceholderImage.astro';
+import Cover from '@/components/ui/Cover.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { formatDate, getInsights } from '@/lib/insights';
 
@@ -55,11 +55,11 @@ const [lead, ...rest] = latest;
         <article class="ins__feature" aria-labelledby={`ins-${lead.id}`}>
           <div class="ins__media">
             <div class="ins__media-inner" data-parallax="16">
-              <PlaceholderImage
+              <Cover
+                cover={lead.cover}
                 width={1200}
                 height={900}
-                caption={lead.cover.caption}
-                alt={lead.cover.alt}
+                sizes="(min-width: 1024px) 50vw, 100vw"
               />
             </div>
           </div>

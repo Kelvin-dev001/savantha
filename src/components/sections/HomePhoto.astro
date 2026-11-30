@@ -1,41 +1,101 @@
 ---
 /**
  * Homepage photographic band, between 03 How we work and 04 Values: the tonal break after
- * the long pinned section. Full-bleed, breaking the content grid. 16:9 from 768 px, 4:5
- * below, explicit width and height on both, so nothing shifts.
+ * the long pinned section. Full-bleed, breaking the content grid. 16:9 from 768 px; below
+ * that a 4:5 crop of the same file around `photo.focus`. Explicit
+ * width and height, and a CSS ratio below 768 px, so nothing shifts.
  *
- * The photograph is mapped to ink → gold in CSS (grayscale image multiplied onto gold, ink
- * laid over it with `lighten`), so one ungraded file serves and the tokens stay the only
- * source of colour. It is lazy and low priority, below the first screen, and never the LCP
- * element. Until the commissioned shoot (docs/BRAND-ASSETS.md §4) a generated placeholder
- * stands in, already ink and gold. Copy in home.yaml → photo.
+ * Graded in the browser, not on disk, so the same file can be reused ungraded and the
+ * tokens stay the only source of colour: an SVG filter maps luminance from --color-ink
+ * (black) to --color-gold (white), with the midpoint pulled down (luminance × 0.78, then
+ * gamma 1.25) so the sky does not go pale. Its numbers are computed here from global.css.
+ * An ink scrim over the left of the band keeps the statement readable (measured in
+ * tests/photo.spec.ts). Lazy and low priority: never the LCP element. Copy in home.yaml.
  */
 import { getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
 import { isPlaceholder } from '@/config/site';
+import { readColorTokens } from '@/lib/tokens';
 import PlaceholderImage from '@/components/ui/PlaceholderImage.astro';
 import Ph from '@/components/ui/Ph.astro';
 
 const home = (await getEntry('home', 'home'))!.data;
 const p = home.photo;
-const WIDE = { width: 1600, height: 900 } as const; // 16:9
-const TALL = { width: 800, height: 1000 } as const; // 4:5
+const WIDE = { width: 1600, height: 900 } as const; // 16:9 (placeholder)
+const TALL = { width: 800, height: 1000 } as const; // 4:5 (placeholder)
+
+// ---------- Grade: ink → gold, from the tokens ----------
+const tokens = readColorTokens();
+const rgb = (name: string) => tokens.find((t) => t.name === name)!.rgb;
+const [ink, gold] = [rgb('ink'), rgb('gold')];
+const SCALE = 0.78; // pull the midpoint down…
+const GAMMA = 1.25; // …and darken the mids further
+// feComponentTransfer gamma: C' = amplitude · C^exponent + offset, with C = luminance.
+// (0.78 L)^1.25 = 0.78^1.25 · L^1.25, so the scale folds into the amplitude.
+const grade = [0, 1, 2].map((i) => ({
+  amplitude: (((gold[i] - ink[i]) / 255) * SCALE ** GAMMA).toFixed(4),
+  offset: (ink[i] / 255).toFixed(4),
+}));
+
+// ---------- Sources ----------
+// One file, two framings. From 768 px it shows whole at 16:9; below, CSS crops it to 4:5
+// around `photo.focus` (sharp's crop takes only keywords, and none keeps the dhow whole).
+// At 4:5 the image renders 125vw tall, so about 222vw wide: `sizes` says so, and phones fetch
+// a width that fits. Never wider than the file: 1820 px covers 1440 at 1× (BRAND-ASSETS §4).
+let src: { avif: string; webp: string; fallback: string; w: number; h: number } | undefined;
+if (p.image) {
+  const img = p.image;
+  const widths = [960, 1440, img.width].filter((w, i, a) => w <= img.width && a.indexOf(w) === i);
+  const make = async (format: 'avif' | 'webp') =>
+    (await Promise.all(widths.map((width) => getImage({ src: img, width, format })))).map(
+      (r, i) => `${r.src} ${widths[i]}w`,
+    );
+  const [avif, webp] = await Promise.all([make('avif'), make('webp')]);
+  src = {
+    avif: avif.join(', '),
+    webp: webp.join(', '),
+    fallback: webp[1].split(' ')[0],
+    w: img.width,
+    h: img.height,
+  };
+}
+const ratio = p.image ? p.image.width / p.image.height : 16 / 9;
+const sizes = `(min-width: 768px) 100vw, ${Math.ceil(125 * ratio)}vw`;
 ---
 
 <section class="photo" aria-labelledby="photo-statement">
   <div class="photo__media">
-    {p.image ? (
-      <picture>
-        <source media="(min-width: 768px)" srcset={p.image.wide} {...WIDE} />
-        <img
-          class="photo__img"
-          src={p.image.tall}
-          alt={p.alt}
-          {...TALL}
-          loading="lazy"
-          decoding="async"
-          fetchpriority="low"
-        />
-      </picture>
+    {src ? (
+      <>
+        <svg class="photo__defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <filter id="photo-grade" color-interpolation-filters="sRGB">
+            <feColorMatrix
+              type="matrix"
+              values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"
+            />
+            <feComponentTransfer>
+              <feFuncR type="gamma" exponent={GAMMA} {...grade[0]} />
+              <feFuncG type="gamma" exponent={GAMMA} {...grade[1]} />
+              <feFuncB type="gamma" exponent={GAMMA} {...grade[2]} />
+            </feComponentTransfer>
+          </filter>
+        </svg>
+        <picture>
+          <source type="image/avif" srcset={src.avif} sizes={sizes} />
+          <source type="image/webp" srcset={src.webp} sizes={sizes} />
+          <img
+            class="photo__img"
+            src={src.fallback}
+            alt={p.alt}
+            width={src.w}
+            height={src.h}
+            loading="lazy"
+            decoding="async"
+            fetchpriority="low"
+            style={`--photo-focus: ${p.focus}`}
+          />
+        </picture>
+      </>
     ) : (
       <>
         {/* Wrapped: the placeholder's own `block` utility would outrank a layered display:none. */}
@@ -72,7 +132,13 @@ const TALL = { width: 800, height: 1000 } as const; // 4:5
     /* ---------- The image ---------- */
     .photo__media {
       position: relative;
-      background: var(--color-gold);
+      background: var(--color-ink);
+    }
+    .photo__defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
     }
     .photo__media :global(picture),
     .photo__img {
@@ -80,18 +146,15 @@ const TALL = { width: 800, height: 1000 } as const; // 4:5
       width: 100%;
       height: auto;
     }
-    /* Duotone: luminance → gold (multiply), shadows → ink (lighten). */
     .photo__img {
-      filter: grayscale(1) contrast(1.08);
-      mix-blend-mode: multiply;
+      filter: url(#photo-grade);
     }
-    .photo__media:has(.photo__img)::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--color-ink);
-      mix-blend-mode: lighten;
-      pointer-events: none;
+    @media (max-width: 767.98px) {
+      .photo__img {
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        object-position: var(--photo-focus, 50% 50%);
+      }
     }
     .photo__ph--wide {
       display: none;
@@ -110,21 +173,36 @@ const TALL = { width: 800, height: 1000 } as const; // 4:5
       position: absolute;
       inset: 0;
       display: flex;
-      /* A scrim from the left keeps the statement at 4.5:1 over any part of the photograph. */
-      background: linear-gradient(
-        to right,
-        rgb(11 21 48 / 0.82) 0%,
-        rgb(11 21 48 / 0.55) 45%,
-        transparent 80%
+      /*
+       * Ink over the left ~58%, strongest at the edge, easing to nothing (the statement);
+       * and a soft ink corner behind the place line, which sits on the brightest sky.
+       */
+      --corner: radial-gradient(
+        ellipse 30rem 11rem at 100% 0%,
+        color-mix(in srgb, var(--color-ink) 66%, transparent),
+        transparent 100%
       );
+      background:
+        var(--corner),
+        linear-gradient(
+          to right,
+          color-mix(in srgb, var(--color-ink) 86%, transparent) 0%,
+          color-mix(in srgb, var(--color-ink) 62%, transparent) 24%,
+          color-mix(in srgb, var(--color-ink) 28%, transparent) 42%,
+          transparent 58%
+        );
     }
     @media (max-width: 767.98px) {
+      /*
+       * Phones: the 4:5 frame is mostly sky above the waterfront, so the words go up into
+       * the sky and the scrim falls from the top, leaving the dhow and the skyline clear.
+       */
       .photo__overlay {
         background: linear-gradient(
-          to top,
-          rgb(11 21 48 / 0.9) 0%,
-          rgb(11 21 48 / 0.6) 50%,
-          transparent 85%
+          to bottom,
+          color-mix(in srgb, var(--color-ink) 88%, transparent) 0%,
+          color-mix(in srgb, var(--color-ink) 62%, transparent) 38%,
+          transparent 62%
         );
       }
     }
@@ -136,18 +214,24 @@ const TALL = { width: 800, height: 1000 } as const; // 4:5
       width: 100%;
       padding-block: clamp(2rem, 1rem + 4vw, 5rem);
     }
-    @media (max-width: 767.98px) {
-      .photo__inner {
-        justify-content: flex-end;
-        padding-bottom: 4.5rem; /* clears the placeholder's own caption line */
-      }
-    }
     .photo__place {
       position: absolute;
       top: clamp(1.25rem, 0.75rem + 1.5vw, 2.5rem);
       right: var(--gutter-x);
       color: var(--color-gold-soft);
       text-align: right;
+    }
+    @media (max-width: 767.98px) {
+      .photo__inner {
+        justify-content: flex-start;
+        padding-top: 2.5rem;
+      }
+      /* The place line becomes the statement's eyebrow, inside the scrim. */
+      .photo__place {
+        position: static;
+        margin-bottom: 1rem;
+        text-align: left;
+      }
     }
     .photo__statement {
       font-family: var(--font-display);

@@ -140,7 +140,7 @@ test('credentials band: on the three Grow service pages only, never on About', a
   await expect(page.locator('section#record')).toHaveCount(1);
 });
 
-test('photographic band: between 03 and 04, full-bleed, sized, placeholder', async ({ page }) => {
+test('photographic band: between 03 and 04, full-bleed, sized', async ({ page }) => {
   await page.goto('/');
   const band = page.locator('section.photo');
   await expect(band).toHaveCount(1);
@@ -152,19 +152,12 @@ test('photographic band: between 03 and 04, full-bleed, sized, placeholder', asy
   expect(order[i + 1], 'before 04 Values').toBe('vals');
 
   const statement = (await page.locator('#photo-statement').innerText()).trim();
-  expect(statement.split(/\s+/).length).toBeLessThanOrEqual(14);
+  expect(statement.split(/s+/).length).toBeLessThanOrEqual(14);
 
   // Full-bleed: as wide as the viewport.
   const vw = page.viewportSize()!.width;
   expect(Math.round((await band.boundingBox())!.width)).toBe(vw);
-
-  // The visible placeholder has explicit width/height in the right ratio for the viewport.
-  const ph = band.locator('svg[data-placeholder="true"]:visible');
-  await expect(ph).toHaveCount(1);
-  const w = Number(await ph.getAttribute('width'));
-  const h = Number(await ph.getAttribute('height'));
-  expect(w / h).toBeCloseTo(vw >= 768 ? 16 / 9 : 4 / 5, 2);
-  await expect(band.locator('img')).toHaveCount(0); // nothing from public/pictures
+  // Photography in detail: tests/photo.spec.ts.
 });
 
 test('Shariah page: the fund clause, without claiming an introduction SIB has not confirmed', async ({

@@ -5,7 +5,7 @@ the end of every phase. Add new questions here, and delete them once answered (r
 in the status log or the relevant content file). Placeholders the client must supply are listed in
 detail in `PLACEHOLDERS.md`.
 
-Last updated: 2026-11-30 (after Phase 9.0)
+Last updated: 2026-11-30 (after Phase 9.4)
 
 Decided 2026-11-29: the client's approval to name Mansa-X is enough (SIB's written approval is
 sought in parallel); Phases 9.1, 9.2 and 9.3 merged to production; the 9.2 brief was approved. Answered
@@ -21,8 +21,8 @@ Malindi) are filled.
 2. **`/styleguide` in production:** keep it (noindex, unlisted) or remove it before launch?
 3. **HSTS preload:** turn on once the domain is final on Cloudflare.
 4. **Three dark areas on the homepage** (hero, photographic band, closing CTA): keep, lighten the
-   CTA band to paper, or move the photographic band above 03? See the Phase 9.3 report; with the
-   placeholder the band reads as flat ink, so judge again once the photograph exists.
+   CTA band to paper, or move the band above 03? With the Old Town photograph in (Phase 9.4) the
+   band reads as a warm gold photograph, not a third ink panel; Claude recommends keeping all three.
 5. **Photographic band statement** (14 words max, `home.yaml` → `photo.statement`). Draft:
    "Wealth is built slowly, in the open, by people who read the terms." Alternatives: "What
    lasts is decided slowly, on paper, before any money moves." / "Every plan we write is meant
@@ -78,6 +78,8 @@ Malindi) are filled.
     **Logo:** interim transparent raster cut-outs are live since Phase 9.0 (header mark, footer
     and About lockup, tagline cropped off, so the "INNOVATIO N" typo no longer shows). Still ask
     the designer for the vector files and the typo fix in `docs/BRAND-ASSETS.md` §1.
+    **Photographs (Phase 9.4):** the Old Town band (1820 px) and the carved-door cover (387 px)
+    are interim; both are on the reshoot list in `docs/BRAND-ASSETS.md` §4.
     The supplied logo, favicons and door photo are kept in `docs/brand-reference/` (git-ignored,
     never shipped); `docs/BRAND-ASSETS.md` lists the vector files and the photo shoot to ask for.
 

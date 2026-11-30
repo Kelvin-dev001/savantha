@@ -40,140 +40,139 @@ const headline = z
 /** Homepage copy, one YAML file, one key per section. */
 const home = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: './src/content/home' }),
-  schema: z.object({
-    seoTitle: z.string().max(60 - ' | Savantho Consultancy'.length),
-    seoDescription: z.string().max(155),
-    hero: z.object({
-      headline,
-      lead: z.string(),
-      primaryCta: z.string(),
-      secondaryCta: link,
-      next: z.object({
+  schema: ({ image }) =>
+    z.object({
+      seoTitle: z.string().max(60 - ' | Savantho Consultancy'.length),
+      seoDescription: z.string().max(155),
+      hero: z.object({
+        headline,
+        lead: z.string(),
+        primaryCta: z.string(),
+        secondaryCta: link,
+        next: z.object({
+          label,
+          steps: z.array(z.object({ title: z.string(), detail: z.string() })).length(3),
+        }),
+      }),
+      /**
+       * Credentials band under the hero, on the homepage and the Grow service pages. Text only,
+       * no logos (SIB agreement, clause 13.5); "appointed", never "partner" (lint:copy).
+       */
+      credentials: z.object({
         label,
-        steps: z.array(z.object({ title: z.string(), detail: z.string() })).length(3),
+        items: z
+          .array(
+            z
+              .object({
+                term: label,
+                /** Literal value, or read from site.ts. */
+                value: z.string().optional(),
+                from: z.enum(['registration']).optional(),
+                note: z.string().optional(),
+                link: link.optional(),
+              })
+              .refine((i) => Boolean(i.value) !== Boolean(i.from), {
+                message: 'Give each credential either a value or a `from`, not both.',
+              }),
+          )
+          .length(4),
+      }),
+      audiences: z.object({
+        label,
+        /** The heading sentence. Segments with `note` are the audiences, footnoted 1–3. */
+        sentence: z.array(z.object({ text: z.string(), note: z.number().int().optional() })),
+        askingLabel: label,
+        items: z
+          .array(
+            z.object({
+              title: z.string(),
+              question: z.string(),
+              body: z.string(),
+              services: z.array(serviceSlug).min(1),
+              /** The card's line drawing (decorative): a Lamu doorway, a dhow, a circle of people. */
+              emblem: z.enum(['doorway', 'dhow', 'circle']),
+            }),
+          )
+          .length(3),
+      }),
+      pillars: z.object({
+        label,
+        heading: z.string(),
+        lead: z.string(),
+        link,
+        countLabel: z.object({ one: z.string(), many: z.string() }),
+        open: z.string(),
+      }),
+      process: z.object({
+        label,
+        heading: z.string(),
+        lead: z.string(),
+        outcomeLabel: label,
+        stepLabel: label,
+        steps: z
+          .array(z.object({ title: z.string(), body: z.string(), outcome: z.string() }))
+          .length(4),
+      }),
+      /**
+       * Photographic band between 03 and 04: full-bleed, duotone ink → gold. `image` stays empty
+       * until the commissioned shoot (docs/BRAND-ASSETS.md §4); a placeholder renders until then.
+       */
+      photo: z.object({
+        /** One statement over the image, 14 words at most. */
+        statement: z.string().refine(
+          (s) => wordCount(s) <= 14,
+          (s) => ({
+            message: `The photo statement is ${wordCount(s)} words; 14 at most.`,
+          }),
+        ),
+        /** The place the photograph was taken, named in the corner. */
+        place: z.string(),
+        alt: z.string(),
+        /** Art-direction note shown on the placeholder. */
+        placeholderCaption: z.string(),
+        /**
+         * One 16:9 photograph in src/assets/photography/, through astro:assets. Below 768 px
+         * CSS crops it to 4:5 around `focus` (object-position syntax).
+         */
+        image: image().optional(),
+        focus: z.string().default('50% 50%'),
+      }),
+      values: z.object({
+        label,
+        heading: z.string(),
+        lead: z.string(),
+        rows: z.array(z.object({ value: z.string(), proof: z.string() })).length(4),
+        total: z.object({ label, text: z.string() }),
+      }),
+      stories: z.object({
+        label,
+        heading: z.string(),
+        emptyLead: z.string(),
+        emptyColumns: z.array(z.string()).length(3),
+        emptyNote: z.string(),
+      }),
+      insights: z.object({
+        label,
+        heading: z.string(),
+        lead: z.string(),
+        link,
+        pending: z.string(),
+        minutes: z.string(),
+      }),
+      faq: z.object({
+        label,
+        heading: z.string(),
+        link,
+        items: z.array(z.object({ q: z.string(), a: z.string() })).length(4),
+      }),
+      cta: z.object({
+        heading: headline,
+        lead: z.string(),
+        primary: z.string(),
+        callLabel: label,
+        emailLabel: label,
       }),
     }),
-    /**
-     * Credentials band under the hero, on the homepage and the Grow service pages. Text only,
-     * no logos (SIB agreement, clause 13.5); "appointed", never "partner" (lint:copy).
-     */
-    credentials: z.object({
-      label,
-      items: z
-        .array(
-          z
-            .object({
-              term: label,
-              /** Literal value, or read from site.ts. */
-              value: z.string().optional(),
-              from: z.enum(['registration']).optional(),
-              note: z.string().optional(),
-              link: link.optional(),
-            })
-            .refine((i) => Boolean(i.value) !== Boolean(i.from), {
-              message: 'Give each credential either a value or a `from`, not both.',
-            }),
-        )
-        .length(4),
-    }),
-    audiences: z.object({
-      label,
-      /** The heading sentence. Segments with `note` are the audiences, footnoted 1–3. */
-      sentence: z.array(z.object({ text: z.string(), note: z.number().int().optional() })),
-      askingLabel: label,
-      items: z
-        .array(
-          z.object({
-            title: z.string(),
-            question: z.string(),
-            body: z.string(),
-            services: z.array(serviceSlug).min(1),
-            /** The card's line drawing (decorative): a Lamu doorway, a dhow, a circle of people. */
-            emblem: z.enum(['doorway', 'dhow', 'circle']),
-          }),
-        )
-        .length(3),
-    }),
-    pillars: z.object({
-      label,
-      heading: z.string(),
-      lead: z.string(),
-      link,
-      countLabel: z.object({ one: z.string(), many: z.string() }),
-      open: z.string(),
-    }),
-    process: z.object({
-      label,
-      heading: z.string(),
-      lead: z.string(),
-      outcomeLabel: label,
-      stepLabel: label,
-      steps: z
-        .array(z.object({ title: z.string(), body: z.string(), outcome: z.string() }))
-        .length(4),
-    }),
-    /**
-     * Photographic band between 03 and 04: full-bleed, duotone ink → gold. `image` stays empty
-     * until the commissioned shoot (docs/BRAND-ASSETS.md §4); a placeholder renders until then.
-     */
-    photo: z.object({
-      /** One statement over the image, 14 words at most. */
-      statement: z.string().refine(
-        (s) => wordCount(s) <= 14,
-        (s) => ({
-          message: `The photo statement is ${wordCount(s)} words; 14 at most.`,
-        }),
-      ),
-      /** The place the photograph was taken, named in the corner. */
-      place: z.string(),
-      alt: z.string(),
-      /** Art-direction note shown on the placeholder. */
-      placeholderCaption: z.string(),
-      image: z
-        .object({
-          /** Under /public, e.g. /photography/door-16x9.jpg (desktop, 16:9). */
-          wide: z.string(),
-          /** 4:5 crop for screens under 768 px. */
-          tall: z.string(),
-        })
-        .optional(),
-    }),
-    values: z.object({
-      label,
-      heading: z.string(),
-      lead: z.string(),
-      rows: z.array(z.object({ value: z.string(), proof: z.string() })).length(4),
-      total: z.object({ label, text: z.string() }),
-    }),
-    stories: z.object({
-      label,
-      heading: z.string(),
-      emptyLead: z.string(),
-      emptyColumns: z.array(z.string()).length(3),
-      emptyNote: z.string(),
-    }),
-    insights: z.object({
-      label,
-      heading: z.string(),
-      lead: z.string(),
-      link,
-      pending: z.string(),
-      minutes: z.string(),
-    }),
-    faq: z.object({
-      label,
-      heading: z.string(),
-      link,
-      items: z.array(z.object({ q: z.string(), a: z.string() })).length(4),
-    }),
-    cta: z.object({
-      heading: headline,
-      lead: z.string(),
-      primary: z.string(),
-      callLabel: label,
-      emailLabel: label,
-    }),
-  }),
 });
 
 /**
@@ -212,34 +211,39 @@ export const insightCategories = [
  */
 const insights = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/insights' }),
-  schema: z
-    .object({
-      title: z.string().max(90),
-      /** The standfirst: one sentence that says what the reader will be able to do. */
-      summary: z.string().max(200),
-      category: z.enum(insightCategories),
-      publishedAt: z.coerce.date().optional(),
-      updatedAt: z.coerce.date().optional(),
-      draft: z.boolean().default(false),
-      /** Tie-break for undated drafts, lowest first. */
-      order: z.number().int().default(0),
-      /** Overrides the reading time computed from the body. */
-      readingMinutes: z.number().int().positive().optional(),
-      /** "In brief": the answer first, before the article. */
-      keyPoints: z.array(z.string().max(220)).min(3).max(4),
-      /** Who must review the text before it is published (rendered while a draft). */
-      reviewedBy: z.string().optional(),
-      /** Services the article leads to; the first is the closing call to action. */
-      services: z.array(serviceSlug).min(1).max(2),
-      whatsappMessage: z.string().startsWith('Hello Savantho'),
-      /** Art direction for the cover until photography exists (see PLACEHOLDERS.md). */
-      cover: z.object({ caption: z.string(), alt: z.string() }),
-      seoTitle: z.string().max(60 - ' | Savantho Consultancy'.length),
-      seoDescription: z.string().max(155),
-    })
-    .refine((a) => a.draft || a.publishedAt, {
-      message: 'A published insight (draft: false) needs a publishedAt date.',
-    }),
+  schema: ({ image }) =>
+    z
+      .object({
+        title: z.string().max(90),
+        /** The standfirst: one sentence that says what the reader will be able to do. */
+        summary: z.string().max(200),
+        category: z.enum(insightCategories),
+        publishedAt: z.coerce.date().optional(),
+        updatedAt: z.coerce.date().optional(),
+        draft: z.boolean().default(false),
+        /** Tie-break for undated drafts, lowest first. */
+        order: z.number().int().default(0),
+        /** Overrides the reading time computed from the body. */
+        readingMinutes: z.number().int().positive().optional(),
+        /** "In brief": the answer first, before the article. */
+        keyPoints: z.array(z.string().max(220)).min(3).max(4),
+        /** Who must review the text before it is published (rendered while a draft). */
+        reviewedBy: z.string().optional(),
+        /** Services the article leads to; the first is the closing call to action. */
+        services: z.array(serviceSlug).min(1).max(2),
+        whatsappMessage: z.string().startsWith('Hello Savantho'),
+        /**
+         * The cover. Without `image` a generated placeholder renders, using `caption` as its
+         * art-direction note. `image` is a local file (src/assets/photography/), shown in full
+         * colour at its own ratio; `alt` describes it, because on an article it carries meaning.
+         */
+        cover: z.object({ caption: z.string(), alt: z.string(), image: image().optional() }),
+        seoTitle: z.string().max(60 - ' | Savantho Consultancy'.length),
+        seoDescription: z.string().max(155),
+      })
+      .refine((a) => a.draft || a.publishedAt, {
+        message: 'A published insight (draft: false) needs a publishedAt date.',
+      }),
 });
 
 /** Answer-first FAQ answers: 40–60 words each (brief §4). */

@@ -5,7 +5,7 @@
  * deciding to read on. The whole spread is one link (stretched from the title). The title
  * fades rather than mask-reveals: SplitText would cut its link into one anchor per line.
  */
-import PlaceholderImage from '@/components/ui/PlaceholderImage.astro';
+import Cover from '@/components/ui/Cover.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { formatDate, isoDate, type Insight, type InsightsCopy } from '@/lib/insights';
 
@@ -20,7 +20,7 @@ const { cover } = a.entry.data;
 <article class="ifeat" aria-labelledby="ifeat-title">
   <div class="ifeat__media">
     <div class="ifeat__media-inner" data-parallax="16">
-      <PlaceholderImage width={1400} height={1050} caption={cover.caption} alt={cover.alt} />
+      <Cover cover={cover} width={1400} height={1050} sizes="(min-width: 1024px) 58vw, 100vw" />
     </div>
   </div>
 
